@@ -5,11 +5,13 @@ export interface BrandStatementItem {
 }
 
 export interface LayanBrandStatementsData {
+  section_visible?: boolean;
   title?: string;
   items?: BrandStatementItem[];
 }
 
 export function LayanBrandStatements({ data }: { data: LayanBrandStatementsData }) {
+  if (data?.section_visible === false) return null;
   const items = Array.isArray(data?.items) ? data.items : [];
   if (!items.length) return null;
 

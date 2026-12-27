@@ -5,6 +5,7 @@ interface LinkValue {
 }
 
 export interface LayanSpotlightBannerData {
+  section_visible?: boolean;
   image?: string;
   badge?: string;
   title?: string;
@@ -15,6 +16,7 @@ export interface LayanSpotlightBannerData {
 }
 
 export function LayanSpotlightBanner({ data }: { data: LayanSpotlightBannerData }) {
+  if (data?.section_visible === false) return null;
   const href =
     typeof data?.cta_url === 'string'
       ? data.cta_url

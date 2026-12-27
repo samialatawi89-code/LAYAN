@@ -7,6 +7,7 @@ interface LinkValue {
 }
 
 export interface LayanDropCountdownData {
+  section_visible?: boolean;
   badge?: string;
   title?: string;
   description?: string;
@@ -34,10 +35,13 @@ export function LayanDropCountdown({ data }: { data: LayanDropCountdownData }) {
   const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
+    if (data?.section_visible === false) return;
     setTime(calcRemaining(data?.end_date));
     const timer = setInterval(() => setTime(calcRemaining(data?.end_date)), 1000);
     return () => clearInterval(timer);
-  }, [data?.end_date]);
+  }, [data?.end_date, data?.section_visible]);
+
+  if (data?.section_visible === false) return null;
 
   const href =
     typeof data?.cta_url === 'string'

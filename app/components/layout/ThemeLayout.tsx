@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import themeTranslations from 'virtual:twilight/theme-translations';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
@@ -13,10 +13,17 @@ import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
 import { StorePalette } from './StorePalette';
+import { LayanCartDrawer } from '../cart/LayanCartDrawer';
+import { LayanQuickView } from '../product/LayanQuickView';
 import { fillComponentTranslations, type ComponentLang } from '../../lib/componentTranslations';
 import { canSwitchScope } from '../../lib/storeSwitchers';
 import { useColorScheme, useIsDark } from '../../hooks/useColorScheme';
 import { useHydrated } from '../../hooks/useHydrated';
+import {
+  pickDropdownValue,
+  resolveLayanTheme,
+  type LayanThemeSettings,
+} from '../../lib/layanTheme';
 
 /**
  * Theme layout — passed to `<TwilightProvider layout={ThemeLayout}>` in
@@ -185,33 +192,33 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
   const squarePhotos = squarePhotosCover(theme?.settings?.squar_photo_bg_image_size)
     ? ' square-photos--cover'
     : '';
-  const layanSettings = theme?.settings as
-    | {
-        layan_color_preset?: string | Array<{ value?: string }>;
-        header_logo_position?: string | Array<{ value?: string }>;
-        header_logo_height?: number | string;
-        header_transparent_hero?: boolean;
-        mobile_products_columns?: string | Array<{ value?: string }>;
-      }
-    | undefined;
-  const pickVal = (raw: string | Array<{ value?: string }> | undefined, fallback: string) => {
-    const first = Array.isArray(raw) ? raw[0] : raw;
-    if (typeof first === 'string' && first) return first;
-    if (first && typeof first === 'object' && first.value) return first.value;
-    return fallback;
-  };
-  const layanPreset = pickVal(layanSettings?.layan_color_preset, 'dark-gold');
-  const layanLogoPos = pickVal(layanSettings?.header_logo_position, 'center');
-  const layanMobileCols = pickVal(layanSettings?.mobile_products_columns, '2');
-  const layanLogoHeight = Number(layanSettings?.header_logo_height) || 44;
+  const layanSettings = theme?.settings as LayanThemeSettings | undefined;
+  const resolvedLayan = resolveLayanTheme(layanSettings);
+  const layanLogoPos = pickDropdownValue(layanSettings?.header_logo_position, 'center');
+  const layanMobileCols = pickDropdownValue(layanSettings?.mobile_products_columns, '2');
   const layanTransparent =
     layanSettings?.header_transparent_hero !== false ? ' layan-header-transparent' : '';
+
+  useEffect(() => {
+    if (!resolvedLayan.extraGoogleFontsUrl || typeof document === 'undefined') return;
+    const id = 'layan-dynamic-fonts';
+    let link = document.getElementById(id) as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.id = id;
+      link.rel = 'stylesheet';
+      document.head.appendChild(link);
+    }
+    if (link.href !== resolvedLayan.extraGoogleFontsUrl) {
+      link.href = resolvedLayan.extraGoogleFontsUrl;
+    }
+  }, [resolvedLayan.extraGoogleFontsUrl]);
 
   return (
     <>
       <div
-        className={`app-inner theme-layan layan-preset-${layanPreset} layan-logo-${layanLogoPos} layan-mobile-cols-${layanMobileCols}${layanTransparent} flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
-        style={{ '--layan-logo-height': `${layanLogoHeight}px` } as CSSProperties}
+        className={`app-inner theme-layan ${resolvedLayan.classNames} layan-logo-${layanLogoPos} layan-mobile-cols-${layanMobileCols}${layanTransparent} flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
+        style={resolvedLayan.cssVars}
         suppressHydrationWarning
       >
         <StorePalette />
@@ -246,6 +253,9 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
       />
 
       <ImportantLinksSheet open={importantLinksOpen} onClose={() => setImportantLinksOpen(false)} />
+
+      <LayanCartDrawer />
+      <LayanQuickView />
 
       <GlobalModals />
     </>

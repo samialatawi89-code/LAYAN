@@ -6,6 +6,7 @@ interface LinkValue {
 }
 
 export interface LayanEditorialHeroData {
+  section_visible?: boolean;
   image?: string;
   video_url?: string;
   badge?: string;
@@ -35,6 +36,7 @@ function resolveHeight(raw?: string | Array<{ value?: string }>): 'full' | 'medi
 }
 
 export function LayanEditorialHero({ data }: { data: LayanEditorialHeroData }) {
+  if (data?.section_visible === false) return null;
   const primaryHref = resolveHref(data?.cta_url);
   const secondaryHref = resolveHref(data?.secondary_url);
   const posterImage = data?.image || DEFAULT_HERO_IMAGE;

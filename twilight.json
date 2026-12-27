@@ -475,34 +475,503 @@
             "id": "layan_color_preset",
             "type": "items",
             "format": "dropdown-list",
-            "label": "حزمة الألوان الفاخرة",
-            "description": "اختر لوحة الألوان الداكنة المناسبة لهوية متجرك",
+            "label": "الهوية اللونية الفاخرة (Color Preset)",
+            "description": "اختر إحدى الهويات اللونية الأربع المتكاملة (الأسود والذهبي، الزمردي والذهبي، الفحمي والوردي الذهبي، أو العاجي والذهبي)",
             "icon": "sicon-palette",
             "selected": [
                 {
-                    "label": "الأسود الملكي والذهبي (الافتراضي)",
+                    "label": "الأسود والذهبي (Dark Gold - الافتراضي)",
                     "value": "dark-gold",
                     "key": "layan-preset-dark-gold"
                 }
             ],
             "options": [
                 {
-                    "label": "الأسود الملكي والذهبي (الافتراضي)",
+                    "label": "الأسود والذهبي (Dark Gold - الافتراضي)",
                     "value": "dark-gold",
                     "key": "layan-preset-dark-gold"
                 },
                 {
-                    "label": "الزمردي الداكن والذهبي",
+                    "label": "الزمردي والذهبي (Emerald Gold)",
                     "value": "emerald-gold",
                     "key": "layan-preset-emerald-gold"
                 },
                 {
                     "label": "الفحمي والوردي الذهبي (Rose Gold)",
-                    "value": "charcoal-rose",
-                    "key": "layan-preset-charcoal-rose"
+                    "value": "rose-gold",
+                    "key": "layan-preset-rose-gold"
+                },
+                {
+                    "label": "العاجي الدافئ والذهبي (Ivory Gold)",
+                    "value": "ivory-gold",
+                    "key": "layan-preset-ivory-gold"
                 }
             ],
             "source": "Manual",
+            "required": false
+        },
+        {
+            "id": "layan_custom_accent",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون التمييز الأساسي المخصص (Custom Accent)",
+            "description": "اتركه فارغاً لاستخدام لون الهوية المختارة. عند التحديد يُطبّق على الأزرار والشارات والروابط والحدود المميزة",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "layan_custom_accent_secondary",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون التمييز الثانوي (اختياري)",
+            "description": "يُستخدم للدرجة الفاتحة من لون التمييز والعناوين الفرعية",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "layan_custom_bg",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون الخلفية الرئيسي المخصص (اختياري)",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "layan_custom_surface",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون الأسطح والبطاقات المخصص (اختياري)",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "layan_custom_text",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون النص الرئيسي المخصص (اختياري)",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "layan_custom_text_muted",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون النص الثانوي المخصص (اختياري)",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "layan_custom_border",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون الحدود المخصص (اختياري)",
+            "value": null,
+            "required": false
+        },
+        {
+            "type": "static",
+            "id": "static-line-layan-typo",
+            "format": "line"
+        },
+        {
+            "id": "layan_font_heading",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-typography",
+            "label": "خط العناوين الرئيسية",
+            "description": "الخط المستخدم للعناوين التحريرية وعناوين الأقسام",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "Cormorant Garamond (كوتور كلاسيكي - الافتراضي)",
+                    "value": "Cormorant Garamond",
+                    "key": "layan-font-h-cormorant"
+                }
+            ],
+            "options": [
+                {
+                    "label": "Cormorant Garamond (كوتور كلاسيكي - الافتراضي)",
+                    "value": "Cormorant Garamond",
+                    "key": "layan-font-h-cormorant"
+                },
+                {
+                    "label": "Playfair Display (تحريري فاخر)",
+                    "value": "Playfair Display",
+                    "key": "layan-font-h-playfair"
+                },
+                {
+                    "label": "Amiri (عربي كلاسيكي فاخر)",
+                    "value": "Amiri",
+                    "key": "layan-font-h-amiri"
+                },
+                {
+                    "label": "Readex Pro (عصري متوازن)",
+                    "value": "Readex Pro",
+                    "key": "layan-font-h-readex"
+                },
+                {
+                    "label": "Tajawal (عربي أنيق)",
+                    "value": "Tajawal",
+                    "key": "layan-font-h-tajawal"
+                },
+                {
+                    "label": "Cairo (عربي هندسي)",
+                    "value": "Cairo",
+                    "key": "layan-font-h-cairo"
+                }
+            ]
+        },
+        {
+            "id": "layan_font_arabic",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-typography",
+            "label": "خط النصوص العربية",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "Readex Pro (الافتراضي)",
+                    "value": "Readex Pro",
+                    "key": "layan-font-ar-readex"
+                }
+            ],
+            "options": [
+                {
+                    "label": "Readex Pro (الافتراضي)",
+                    "value": "Readex Pro",
+                    "key": "layan-font-ar-readex"
+                },
+                {
+                    "label": "Tajawal",
+                    "value": "Tajawal",
+                    "key": "layan-font-ar-tajawal"
+                },
+                {
+                    "label": "Cairo",
+                    "value": "Cairo",
+                    "key": "layan-font-ar-cairo"
+                },
+                {
+                    "label": "IBM Plex Sans Arabic",
+                    "value": "IBM Plex Sans Arabic",
+                    "key": "layan-font-ar-ibm"
+                },
+                {
+                    "label": "Almarai",
+                    "value": "Almarai",
+                    "key": "layan-font-ar-almarai"
+                }
+            ]
+        },
+        {
+            "id": "layan_font_latin",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-typography",
+            "label": "خط النصوص اللاتينية والإنجليزية",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "Plus Jakarta Sans (الافتراضي)",
+                    "value": "Plus Jakarta Sans",
+                    "key": "layan-font-en-jakarta"
+                }
+            ],
+            "options": [
+                {
+                    "label": "Plus Jakarta Sans (الافتراضي)",
+                    "value": "Plus Jakarta Sans",
+                    "key": "layan-font-en-jakarta"
+                },
+                {
+                    "label": "Montserrat",
+                    "value": "Montserrat",
+                    "key": "layan-font-en-montserrat"
+                },
+                {
+                    "label": "Inter",
+                    "value": "Inter",
+                    "key": "layan-font-en-inter"
+                },
+                {
+                    "label": "DM Sans",
+                    "value": "DM Sans",
+                    "key": "layan-font-en-dmsans"
+                },
+                {
+                    "label": "Cormorant Garamond",
+                    "value": "Cormorant Garamond",
+                    "key": "layan-font-en-cormorant"
+                }
+            ]
+        },
+        {
+            "id": "layan_font_heading_weight",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-format-bold",
+            "label": "سماكة خط العناوين",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "رقيق فاخر (400 - الافتراضي)",
+                    "value": "400",
+                    "key": "layan-fw-400"
+                }
+            ],
+            "options": [
+                {
+                    "label": "رقيق فاخر (400 - الافتراضي)",
+                    "value": "400",
+                    "key": "layan-fw-400"
+                },
+                {
+                    "label": "متوسط (500)",
+                    "value": "500",
+                    "key": "layan-fw-500"
+                },
+                {
+                    "label": "شبه عريض (600)",
+                    "value": "600",
+                    "key": "layan-fw-600"
+                },
+                {
+                    "label": "عريض (700)",
+                    "value": "700",
+                    "key": "layan-fw-700"
+                }
+            ]
+        },
+        {
+            "id": "layan_border_radius",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-crop",
+            "label": "نمط الزوايا للبطاقات وعناصر الواجهة",
+            "description": "اختر بين الزوايا الحادة (0px) لطابع الكوتور أو الناعمة (8px) لطابع عصري",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "حادة (Sharp - 0px - الافتراضي)",
+                    "value": "sharp",
+                    "key": "layan-radius-sharp"
+                }
+            ],
+            "options": [
+                {
+                    "label": "حادة (Sharp - 0px - الافتراضي)",
+                    "value": "sharp",
+                    "key": "layan-radius-sharp"
+                },
+                {
+                    "label": "ناعمة (Soft - 8px)",
+                    "value": "soft",
+                    "key": "layan-radius-soft"
+                }
+            ]
+        },
+        {
+            "id": "layan_btn_primary_style",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-toggle-off",
+            "label": "نمط الزر الأساسي",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "ممتلئ بلون التمييز (Solid - الافتراضي)",
+                    "value": "solid",
+                    "key": "layan-btn-p-solid"
+                }
+            ],
+            "options": [
+                {
+                    "label": "ممتلئ بلون التمييز (Solid - الافتراضي)",
+                    "value": "solid",
+                    "key": "layan-btn-p-solid"
+                },
+                {
+                    "label": "محدد بإطار (Outline)",
+                    "value": "outline",
+                    "key": "layan-btn-p-outline"
+                },
+                {
+                    "label": "زجاجي فاخر (Glass)",
+                    "value": "glass",
+                    "key": "layan-btn-p-glass"
+                }
+            ]
+        },
+        {
+            "id": "layan_btn_secondary_style",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-toggle-off",
+            "label": "نمط الزر الثانوي",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "محدد بإطار (Outline - الافتراضي)",
+                    "value": "outline",
+                    "key": "layan-btn-s-outline"
+                }
+            ],
+            "options": [
+                {
+                    "label": "محدد بإطار (Outline - الافتراضي)",
+                    "value": "outline",
+                    "key": "layan-btn-s-outline"
+                },
+                {
+                    "label": "شفاف ناعم (Ghost)",
+                    "value": "ghost",
+                    "key": "layan-btn-s-ghost"
+                },
+                {
+                    "label": "ممتلئ بلون السطح (Solid)",
+                    "value": "solid",
+                    "key": "layan-btn-s-solid"
+                }
+            ]
+        },
+        {
+            "id": "layan_btn_shape",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-crop",
+            "label": "شكل الأزرار",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "يتبع نمط الزوايا العام (الافتراضي)",
+                    "value": "inherit",
+                    "key": "layan-btn-shape-inherit"
+                }
+            ],
+            "options": [
+                {
+                    "label": "يتبع نمط الزوايا العام (الافتراضي)",
+                    "value": "inherit",
+                    "key": "layan-btn-shape-inherit"
+                },
+                {
+                    "label": "حادة (0px)",
+                    "value": "sharp",
+                    "key": "layan-btn-shape-sharp"
+                },
+                {
+                    "label": "ناعمة (8px)",
+                    "value": "soft",
+                    "key": "layan-btn-shape-soft"
+                },
+                {
+                    "label": "دائرية كاملة (Pill)",
+                    "value": "pill",
+                    "key": "layan-btn-shape-pill"
+                }
+            ]
+        },
+        {
+            "id": "layan_btn_bg",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون خلفية الزر الأساسي المخصص (اختياري)",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "layan_btn_text",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون نص الزر الأساسي المخصص (اختياري)",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "layan_btn_hover_effect",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-sparkles",
+            "label": "تأثير التفاعل للأزرار (Hover)",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "ارتفاع ناعم (Lift - الافتراضي)",
+                    "value": "lift",
+                    "key": "layan-btn-hover-lift"
+                }
+            ],
+            "options": [
+                {
+                    "label": "ارتفاع ناعم (Lift - الافتراضي)",
+                    "value": "lift",
+                    "key": "layan-btn-hover-lift"
+                },
+                {
+                    "label": "توهّج بلون التمييز (Glow)",
+                    "value": "glow",
+                    "key": "layan-btn-hover-glow"
+                },
+                {
+                    "label": "بريق خفيف (Shimmer)",
+                    "value": "shimmer",
+                    "key": "layan-btn-hover-shimmer"
+                },
+                {
+                    "label": "بدون حركة (None)",
+                    "value": "none",
+                    "key": "layan-btn-hover-none"
+                }
+            ]
+        },
+        {
+            "id": "layan_cart_drawer_enabled",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-shopping-bag",
+            "label": "تفعيل السلة الجانبية المنزلقة (Layan Cart Drawer)",
+            "description": "تعرض منتجات السلة والكميات وشريط الشحن المجاني دون مغادرة الصفحة",
+            "value": true,
+            "selected": true,
+            "required": false
+        },
+        {
+            "id": "layan_cart_drawer_auto_open",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-shopping-bag",
+            "label": "فتح السلة الجانبية تلقائياً عند إضافة منتج",
+            "value": true,
+            "selected": true,
+            "required": false
+        },
+        {
+            "id": "layan_quick_view_enabled",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-eye",
+            "label": "تفعيل المعاينة السريعة على بطاقات المنتجات (Quick View)",
+            "description": "يتيح للعميل استعراض صور المنتج ومقاساته وإضافته للسلة مباشرة من البطاقة",
+            "value": true,
+            "selected": true,
             "required": false
         },
         {
@@ -766,6 +1235,17 @@
             "is_default": true,
             "fields": [
                 {
+                    "type": "boolean",
+                    "icon": "sicon-eye",
+                    "id": "section_visible",
+                    "label": "إظهار هذا القسم في الصفحة الرئيسية",
+                    "description": "يمكنك إخفاء القسم مؤقتاً دون حذف محتواه أو إعداداته",
+                    "format": "switch",
+                    "required": false,
+                    "value": true,
+                    "selected": true
+                },
+                {
                     "type": "string",
                     "icon": "sicon-image",
                     "id": "image",
@@ -918,6 +1398,17 @@
             "image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
             "fields": [
                 {
+                    "type": "boolean",
+                    "icon": "sicon-eye",
+                    "id": "section_visible",
+                    "label": "إظهار هذا القسم في الصفحة الرئيسية",
+                    "description": "يمكنك إخفاء القسم مؤقتاً دون حذف محتواه أو إعداداته",
+                    "format": "switch",
+                    "required": false,
+                    "value": true,
+                    "selected": true
+                },
+                {
                     "type": "string",
                     "icon": "sicon-format-text-alt",
                     "id": "title",
@@ -997,6 +1488,17 @@
             "path": "home.layan-spotlight-banner",
             "image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
             "fields": [
+                {
+                    "type": "boolean",
+                    "icon": "sicon-eye",
+                    "id": "section_visible",
+                    "label": "إظهار هذا القسم في الصفحة الرئيسية",
+                    "description": "يمكنك إخفاء القسم مؤقتاً دون حذف محتواه أو إعداداته",
+                    "format": "switch",
+                    "required": false,
+                    "value": true,
+                    "selected": true
+                },
                 {
                     "type": "string",
                     "icon": "sicon-image",
@@ -1085,6 +1587,17 @@
             "image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
             "fields": [
                 {
+                    "type": "boolean",
+                    "icon": "sicon-eye",
+                    "id": "section_visible",
+                    "label": "إظهار هذا القسم في الصفحة الرئيسية",
+                    "description": "يمكنك إخفاء القسم مؤقتاً دون حذف محتواه أو إعداداته",
+                    "format": "switch",
+                    "required": false,
+                    "value": true,
+                    "selected": true
+                },
+                {
                     "type": "string",
                     "icon": "sicon-award-ribbon",
                     "id": "badge",
@@ -1148,6 +1661,321 @@
                         { "label": "رابط خارجي", "key": "custom", "value": "custom" }
                     ],
                     "required": false
+                }
+            ]
+        },
+        {
+            "key": "layan-shop-the-look-05",
+            "title": {
+                "en": "Layan Shop The Look (Interactive Hotspots)",
+                "ar": "تسوق الإطلالة التفاعلي (Shop The Look)"
+            },
+            "icon": "sicon-target",
+            "path": "home.layan-shop-the-look",
+            "image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
+            "fields": [
+                {
+                    "type": "boolean",
+                    "icon": "sicon-eye",
+                    "id": "section_visible",
+                    "label": "إظهار هذا القسم في الصفحة الرئيسية",
+                    "description": "يمكنك إخفاء القسم مؤقتاً دون حذف محتواه أو إعداداته",
+                    "format": "switch",
+                    "required": false,
+                    "value": true,
+                    "selected": true
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-award-ribbon",
+                    "id": "eyebrow",
+                    "label": "عنوان فرعي صغير أعلى القسم",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "SHOP THE LOOK",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "title",
+                    "label": "عنوان القسم",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "تسوّقي الإطلالة الكاملة",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "subtitle",
+                    "label": "وصف مختصر",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "اضغطي على النقاط التفاعلية لاستكشاف تفاصيل كل قطعة وإضافتها مباشرة لحقيبتك",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-image",
+                    "id": "look_image",
+                    "label": "صورة الإطلالة الرئيسية",
+                    "format": "image",
+                    "required": true,
+                    "value": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg"
+                },
+                {
+                    "id": "hotspots",
+                    "type": "collection",
+                    "format": "collection",
+                    "item_label": "نقطة منتج على الإطلالة",
+                    "required": false,
+                    "minLength": 1,
+                    "maxLength": 6,
+                    "fields": [
+                        {
+                            "id": "hotspots.product",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "label": "المنتج المرتبط",
+                            "icon": "sicon-t-shirt",
+                            "source": "products",
+                            "searchable": true,
+                            "multichoice": false,
+                            "selected": [],
+                            "options": [],
+                            "required": true
+                        },
+                        {
+                            "id": "hotspots.label",
+                            "type": "string",
+                            "format": "text",
+                            "multilanguage": true,
+                            "icon": "sicon-tag",
+                            "label": "تسمية مختصرة للقطعة (اختياري)",
+                            "value": "",
+                            "required": false
+                        },
+                        {
+                            "id": "hotspots.x",
+                            "type": "number",
+                            "format": "integer",
+                            "icon": "sicon-pencil-ruler",
+                            "label": "الموضع الأفقي للنقطة (% من اليسار)",
+                            "value": 45,
+                            "minimum": 5,
+                            "maximum": 95,
+                            "required": false
+                        },
+                        {
+                            "id": "hotspots.y",
+                            "type": "number",
+                            "format": "integer",
+                            "icon": "sicon-pencil-ruler",
+                            "label": "الموضع العمودي للنقطة (% من الأعلى)",
+                            "value": 40,
+                            "minimum": 5,
+                            "maximum": 95,
+                            "required": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "layan-catalog-showcase-06",
+            "title": {
+                "en": "Layan Curated Catalog Tabs",
+                "ar": "معرض تبويبات التصنيفات (Catalog Showcase)"
+            },
+            "icon": "sicon-layout-grid-rearrange",
+            "path": "home.layan-catalog-showcase",
+            "image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
+            "fields": [
+                {
+                    "type": "boolean",
+                    "icon": "sicon-eye",
+                    "id": "section_visible",
+                    "label": "إظهار هذا القسم في الصفحة الرئيسية",
+                    "description": "يمكنك إخفاء القسم مؤقتاً دون حذف محتواه أو إعداداته",
+                    "format": "switch",
+                    "required": false,
+                    "value": true,
+                    "selected": true
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-award-ribbon",
+                    "id": "eyebrow",
+                    "label": "عنوان فرعي صغير أعلى القسم",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "CURATED COLLECTIONS",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "title",
+                    "label": "عنوان القسم",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "مجموعاتنا المختارة",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "subtitle",
+                    "label": "وصف مختصر (اختياري)",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "",
+                    "required": false
+                },
+                {
+                    "id": "products_count",
+                    "type": "number",
+                    "format": "integer",
+                    "icon": "sicon-list",
+                    "label": "عدد المنتجات المعروضة في كل تبويب",
+                    "value": 8,
+                    "minimum": 2,
+                    "maximum": 16,
+                    "required": false
+                },
+                {
+                    "type": "boolean",
+                    "icon": "sicon-toggle-off",
+                    "id": "show_view_all",
+                    "label": "إظهار زر عرض الكل",
+                    "format": "switch",
+                    "required": false,
+                    "value": true,
+                    "selected": true
+                },
+                {
+                    "id": "tabs",
+                    "type": "collection",
+                    "format": "collection",
+                    "item_label": "تبويب تصنيف",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 8,
+                    "value": [
+                        {
+                            "tabs.label": "أحدث الإصدارات",
+                            "tabs.source_type": "latest"
+                        },
+                        {
+                            "tabs.label": "الأكثر مبيعاً",
+                            "tabs.source_type": "sales"
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "tabs.label",
+                            "type": "string",
+                            "format": "text",
+                            "multilanguage": true,
+                            "icon": "sicon-format-text-alt",
+                            "label": "عنوان التبويب",
+                            "value": "أحدث المنتجات",
+                            "required": true
+                        },
+                        {
+                            "id": "tabs.source_type",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "icon": "sicon-list",
+                            "label": "مصدر المنتجات",
+                            "source": "Manual",
+                            "required": true,
+                            "selected": [
+                                {
+                                    "label": "أحدث المنتجات",
+                                    "value": "latest",
+                                    "key": "layan-showcase-latest"
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "label": "تصنيف محدد",
+                                    "value": "category",
+                                    "key": "layan-showcase-category"
+                                },
+                                {
+                                    "label": "أحدث المنتجات",
+                                    "value": "latest",
+                                    "key": "layan-showcase-latest"
+                                },
+                                {
+                                    "label": "الأكثر مبيعاً",
+                                    "value": "sales",
+                                    "key": "layan-showcase-sales"
+                                },
+                                {
+                                    "label": "الأعلى تقييماً",
+                                    "value": "top-rated",
+                                    "key": "layan-showcase-top-rated"
+                                },
+                                {
+                                    "label": "منتجات مختارة",
+                                    "value": "selected",
+                                    "key": "layan-showcase-selected"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "tabs.category",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "icon": "sicon-keyboard_arrow_down",
+                            "label": "اختر التصنيف",
+                            "source": "categories",
+                            "searchable": true,
+                            "multichoice": false,
+                            "selected": [],
+                            "options": [],
+                            "required": false,
+                            "conditions": [
+                                {
+                                    "id": "tabs.source_type",
+                                    "operation": "=",
+                                    "value": "category"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "tabs.products",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "icon": "sicon-t-shirt",
+                            "label": "اختر المنتجات",
+                            "source": "products",
+                            "searchable": true,
+                            "multichoice": true,
+                            "selected": [],
+                            "options": [],
+                            "required": false,
+                            "conditions": [
+                                {
+                                    "id": "tabs.source_type",
+                                    "operation": "=",
+                                    "value": "selected"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "tabs.view_all_url",
+                            "type": "string",
+                            "format": "text",
+                            "icon": "sicon-link",
+                            "label": "رابط زر عرض الكل (اختياري)",
+                            "value": "",
+                            "required": false
+                        }
+                    ]
                 }
             ]
         },
@@ -3002,16 +3830,55 @@
                     }
                 },
                 {
-                    "id": "layan-dark",
+                    "id": "layan-dark-gold",
                     "name": {
-                        "ar": "ليان كوتور الداكن",
-                        "en": "Layan Dark Couture"
+                        "ar": "ليان: الأسود والذهبي",
+                        "en": "Layan: Dark Gold"
                     },
                     "colors": {
                         "primary": "#d4af37",
                         "background": "#0c0b0a",
                         "surface": "#141312",
                         "text": "#ffffff"
+                    }
+                },
+                {
+                    "id": "layan-emerald-gold",
+                    "name": {
+                        "ar": "ليان: الزمردي والذهبي",
+                        "en": "Layan: Emerald Gold"
+                    },
+                    "colors": {
+                        "primary": "#d4af37",
+                        "background": "#07130e",
+                        "surface": "#0d1e17",
+                        "text": "#f7f9f8"
+                    }
+                },
+                {
+                    "id": "layan-rose-gold",
+                    "name": {
+                        "ar": "ليان: الفحمي والوردي الذهبي",
+                        "en": "Layan: Rose Gold"
+                    },
+                    "colors": {
+                        "primary": "#d698a0",
+                        "background": "#110e10",
+                        "surface": "#1b1619",
+                        "text": "#fdfafb"
+                    }
+                },
+                {
+                    "id": "layan-ivory-gold",
+                    "name": {
+                        "ar": "ليان: العاجي الدافئ والذهبي",
+                        "en": "Layan: Ivory Gold"
+                    },
+                    "colors": {
+                        "primary": "#b08a28",
+                        "background": "#f8f4ec",
+                        "surface": "#ffffff",
+                        "text": "#1b1814"
                     }
                 },
                 {

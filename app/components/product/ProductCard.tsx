@@ -8,6 +8,7 @@ import { withImageFallback } from '../../lib/productImage';
 import { PriceAmount } from './PriceAmount';
 import { WishlistHeartButton } from './WishlistHeartButton';
 import { ShoppingBagIcon } from '../icons';
+import { openLayanCartDrawer, openLayanQuickView } from '../../lib/layanEvents';
 
 type ProductCardProps = ComponentProps<typeof EngineProductCard>;
 
@@ -74,8 +75,19 @@ export function ProductCard(props: ProductCardProps) {
   const displayPrice = p.is_on_sale && saleAmt > 0 ? saleAmt : baseAmt;
   const splitAmt = displayPrice > 0 ? Math.round((displayPrice / 4) * 10) / 10 : 0;
 
-  const layanSettings = theme?.settings as { low_stock_threshold?: number } | undefined;
+  const layanSettings = theme?.settings as
+    | {
+        low_stock_threshold?: number;
+        layan_quick_view_enabled?: boolean;
+        layan_cart_drawer_enabled?: boolean;
+        layan_cart_drawer_auto_open?: boolean;
+      }
+    | undefined;
   const lowStockThreshold = Number(layanSettings?.low_stock_threshold ?? 5);
+  const quickViewEnabled = layanSettings?.layan_quick_view_enabled !== false;
+  const autoOpenDrawer =
+    layanSettings?.layan_cart_drawer_enabled !== false &&
+    layanSettings?.layan_cart_drawer_auto_open !== false;
 
   const editionTag =
     p.preorder?.label ||
@@ -114,6 +126,7 @@ export function ProductCard(props: ProductCardProps) {
       setAdding(true);
       await cartApi.addItem({ id: productId, quantity: 1 });
       setAdded(true);
+      if (autoOpenDrawer) openLayanCartDrawer();
       setTimeout(() => setAdded(false), 1800);
     } catch {
       window.location.href = productUrl;
@@ -173,7 +186,7 @@ export function ProductCard(props: ProductCardProps) {
           </span>
         )}
 
-        {/* Glassmorphic Wishlist Heart */}
+        {/* Glassmorphic Wishlist Heart & Quick View Eye */}
         <div className="layan-editorial-card__wishlist">
           <WishlistHeartButton
             productId={productId}
@@ -182,6 +195,22 @@ export function ProductCard(props: ProductCardProps) {
             className={`layan-card-heart ${inWishlist ? 'is-active' : ''}`}
             onClick={() => wishlist.toggle(productId)}
           />
+          {quickViewEnabled && (
+            <button
+              type="button"
+              className="layan-card-quickview-btn"
+              aria-label={t('layan.quickview.title', 'Quick View')}
+              title={t('layan.quickview.title', 'Quick View')}
+              onClick={() =>
+                openLayanQuickView({
+                  productId,
+                  initialProduct: props.product,
+                })
+              }
+            >
+              <i className="sicon-eye" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         {/* Slide-Up Glassmorphic Quick-Buy Bar (exact demo.html .card-quick-buy) */}
