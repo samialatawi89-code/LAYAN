@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 
@@ -10,6 +11,13 @@ interface LayanVipSettings {
 export function LayanVipStylist() {
   const { theme } = useTwilight();
   const { t } = useTranslation();
+  const [pageContext, setPageContext] = useState('');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setPageContext(` — ${document.title} (${window.location.href})`);
+    }
+  }, []);
 
   const settings = theme?.settings as LayanVipSettings | undefined;
   if (!settings?.vip_stylist_enabled || !settings?.vip_stylist_phone) return null;
@@ -18,11 +26,8 @@ export function LayanVipStylist() {
   if (!phone) return null;
 
   const label = settings.vip_stylist_label || t('common.vip_stylist_label', 'VIP Stylist');
-  const pageTitle = typeof document !== 'undefined' ? document.title : '';
-  const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const msg = pageUrl
-    ? `${t('common.vip_stylist_default_msg', 'Hello, I would like styling assistance')} — ${pageTitle} (${pageUrl})`
-    : t('common.vip_stylist_default_msg', 'Hello, I would like styling assistance');
+  const baseMsg = t('common.vip_stylist_default_msg', 'Hello, I would like styling assistance');
+  const msg = `${baseMsg}${pageContext}`;
 
   return (
     <a

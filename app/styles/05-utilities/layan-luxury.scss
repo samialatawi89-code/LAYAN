@@ -477,8 +477,8 @@ html.dark .theme-layan {
       inset-inline: 0;
       top: var(--app-safe-area-top, 0px);
       z-index: 44;
-      background: linear-gradient(180deg, rgba(12, 11, 10, 0.86) 0%, rgba(12, 11, 10, 0.36) 62%, transparent 100%);
-      border-bottom-color: transparent;
+      background: linear-gradient(180deg, rgba(12, 11, 10, 0.42) 0%, rgba(12, 11, 10, 0.14) 65%, transparent 100%);
+      border-bottom: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
       box-shadow: none;
@@ -570,25 +570,34 @@ html.dark .theme-layan {
 
 .layan-header__nav {
   align-items: center;
+  width: 100%;
+  min-width: 0;
 
   .main-menu {
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 24px;
-    margin: 0;
-    padding: 0;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
     list-style: none;
+    width: 100%;
+  }
+
+  .s-menu-root-level {
+    flex-shrink: 0;
+    display: inline-flex !important;
+    align-items: center;
   }
 
   .s-menu-root-level > a {
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.84rem;
     font-weight: 400;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     white-space: nowrap;
     position: relative;
-    padding: 6px 0;
+    padding: 6px 2px !important;
     text-decoration: none;
     transition: color 0.3s var(--layan-ease);
 
@@ -610,6 +619,15 @@ html.dark .theme-layan {
       }
     }
   }
+
+  /* Style "Offers / تخفيضات" in luxury gold instead of harsh red */
+  .s-menu-root-level > a[href*='offers'],
+  .s-menu-root-level > a.text-red-500,
+  .s-menu-root-level > a.text-red-600,
+  .s-menu-root-level > a.text-danger {
+    color: var(--layan-accent) !important;
+    font-weight: 500;
+  }
 }
 
 .layan-header__actions {
@@ -619,6 +637,23 @@ html.dark .theme-layan {
 
   @media (min-width: 768px) {
     gap: 14px;
+  }
+
+  /* Unify SallaUserMenu button with clean borderless luxury icons */
+  salla-user-menu {
+    .s-user-menu-trigger,
+    .s-user-menu-avatar-wrap,
+    button {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #ffffff !important;
+    }
+
+    svg,
+    i {
+      color: #ffffff !important;
+    }
   }
 }
 
@@ -646,15 +681,44 @@ html.dark .theme-layan {
     width: 20px;
     height: 20px;
   }
+}
+
+/* Force crisp white Cart Bag icon + sleek gold counter badge */
+.layan-header__cart,
+salla-cart-summary.layan-header__cart {
+  color: #ffffff !important;
+
+  .s-cart-summary-wrapper,
+  .s-cart-summary-icon,
+  a,
+  button,
+  i,
+  svg {
+    color: #ffffff !important;
+    stroke: currentColor;
+  }
+
+  &:hover {
+    .s-cart-summary-icon,
+    svg {
+      color: var(--layan-accent) !important;
+    }
+  }
 
   .s-cart-summary-count {
     background-color: var(--layan-accent) !important;
     color: #0c0b0a !important;
     font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.68rem;
+    line-height: 18px;
+    top: -4px !important;
+    inset-inline-end: -4px !important;
   }
 
   .s-cart-summary-total {
-    display: none;
+    display: none !important;
   }
 }
 
