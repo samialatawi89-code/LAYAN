@@ -44,7 +44,7 @@ function numericAmount(val: number | { amount?: number } | undefined): number {
 
 export function ProductCard(props: ProductCardProps) {
   const { currency, theme } = useTwilight();
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const wishlist = useWishlist();
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
@@ -58,7 +58,6 @@ export function ProductCard(props: ProductCardProps) {
   const productId = Number(p.id);
   const inWishlist = wishlist.has(productId);
   const currCode = p.currency || currency?.code || 'SAR';
-  const isAr = locale === 'ar';
 
   const primaryImg = p.image?.url || p.thumbnail || '';
   const secondImg = useMemo(() => {
@@ -81,7 +80,9 @@ export function ProductCard(props: ProductCardProps) {
   const editionTag =
     p.preorder?.label ||
     p.promotion_title ||
-    (p.is_on_sale ? (isAr ? 'عرض خاص' : 'SPECIAL EDIT') : isAr ? 'إصدار حصري' : 'EXCLUSIVE');
+    (p.is_on_sale
+      ? t('layan.card.special_edit', 'SPECIAL EDIT')
+      : t('layan.card.exclusive', 'EXCLUSIVE'));
 
   const isLastOne = !p.is_out_of_stock && p.quantity === 1;
   const isLowStock =
@@ -155,18 +156,18 @@ export function ProductCard(props: ProductCardProps) {
         {isLastOne && (
           <span className="layan-editorial-card__scarcity is-critical">
             <span className="layan-pulse-dot" aria-hidden="true" />
-            {isAr ? 'تبقّت قطعة واحدة فقط' : 'Only 1 piece left'}
+            {t('layan.card.last_piece', 'Only 1 piece left')}
           </span>
         )}
         {isLowStock && (
           <span className="layan-editorial-card__scarcity">
             <i className="sicon-fire" aria-hidden="true" />
-            {isAr ? `متبقي ${p.quantity} قطع` : `Only ${p.quantity} left`}
+            {`${t('layan.card.remaining_prefix', 'Only')} ${p.quantity} ${t('layan.card.pieces_suffix', 'left')}`}
           </span>
         )}
         {isHighDemand && (
           <span className="layan-editorial-card__scarcity is-demand">
-            {isAr ? 'طلب مرتفع ✨' : 'High Demand ✨'}
+            {t('layan.card.high_demand', 'High Demand ✨')}
           </span>
         )}
 
@@ -194,20 +195,12 @@ export function ProductCard(props: ProductCardProps) {
               {p.is_out_of_stock
                 ? t('pages.products.out_of_stock', 'Out of Stock')
                 : added
-                  ? isAr
-                    ? 'تمت الإضافة إلى الحقيبة ✓'
-                    : 'Added to Bag ✓'
+                  ? t('layan.card.added_to_bag', 'Added to Bag ✓')
                   : adding
-                    ? isAr
-                      ? 'جاري الإضافة...'
-                      : 'Adding...'
+                    ? t('layan.card.adding', 'Adding...')
                     : p.has_options
-                      ? isAr
-                        ? 'اختيار المقاس'
-                        : 'Select Size'
-                      : isAr
-                        ? 'إضافة إلى الحقيبة'
-                        : 'Add to Bag'}
+                      ? t('layan.card.select_size', 'Select Size')
+                      : t('layan.card.add_to_bag', 'Add to Bag')}
             </span>
             {!p.is_out_of_stock && !added && !adding && displayPrice > 0 && (
               <span className="layan-editorial-card__quick-price">
@@ -244,22 +237,11 @@ export function ProductCard(props: ProductCardProps) {
           <div className="layan-editorial-card__split">
             <i className="sicon-credit-card" aria-hidden="true" />
             <span>
-              {isAr ? (
-                <>
-                  أو 4 دفعات بقيمة{' '}
-                  <b>
-                    <PriceAmount amount={splitAmt} currency={currCode} />
-                  </b>{' '}
-                  مع تمارا / تابي
-                </>
-              ) : (
-                <>
-                  Or 4 payments of{' '}
-                  <b>
-                    <PriceAmount amount={splitAmt} currency={currCode} />
-                  </b>
-                </>
-              )}
+              {t('layan.card.installment_prefix', 'Or 4 payments of')}{' '}
+              <b>
+                <PriceAmount amount={splitAmt} currency={currCode} />
+              </b>{' '}
+              {t('layan.card.installment_suffix', 'with Tamara / Tabby')}
             </span>
           </div>
         )}

@@ -44,11 +44,10 @@ export function ProductDetails({
   barcode = product.barcode,
   showTags = true,
 }: ProductDetailsProps) {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const { store } = useTwilight();
   const hydrated = useHydrated();
   const isMobile = useMobileViewport();
-  const isAr = locale === 'ar';
 
   // Context for all product hooks - contains product data
   const productHookContext = { product };
@@ -110,15 +109,15 @@ export function ProductDetails({
       <div className="layan-product-trust-strip">
         <div className="layan-product-trust-strip__item">
           <i className="sicon-gift" aria-hidden="true" />
-          <span>{isAr ? 'تغليف ملكي فاخر' : 'Luxury Packaging'}</span>
+          <span>{t('layan.product.trust_packaging', 'Luxury Packaging')}</span>
         </div>
         <div className="layan-product-trust-strip__item">
           <i className="sicon-shipping-fast" aria-hidden="true" />
-          <span>{isAr ? 'شحن سريع ومؤمّن' : 'Express Insured Shipping'}</span>
+          <span>{t('layan.product.trust_shipping', 'Express Insured Shipping')}</span>
         </div>
         <div className="layan-product-trust-strip__item">
           <i className="sicon-shield-check" aria-hidden="true" />
-          <span>{isAr ? 'استبدال مرن ودفع آمن' : 'Flexible Exchange & Secure Pay'}</span>
+          <span>{t('layan.product.trust_exchange', 'Flexible Exchange & Secure Pay')}</span>
         </div>
       </div>
 

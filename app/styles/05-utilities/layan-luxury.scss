@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Layan Dark Haute Couture — Exact Editorial Design System (from demo.html)
+   Layan Dark Haute Couture — Exact Editorial Design System
+   Fonts are preconnected and loaded in app/routes/__root.tsx for better LCP.
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap');
 
 :root {
   --layan-bg: #0c0b0a;
@@ -1316,6 +1316,87 @@ html.dark .theme-layan {
     height: 100%;
     background: linear-gradient(90deg, var(--layan-accent-dark), var(--layan-accent), var(--layan-accent-light));
     transition: width 0.5s var(--layan-ease);
+  }
+}
+
+/* ==========================================================================
+   Unified Dark Haute Couture — Catalog Toolbar, Mobile Bar & Inner Pages
+   ========================================================================== */
+html[data-color-scheme='dark'] .theme-layan,
+html.dark .theme-layan {
+  /* Category / Product Listing Toolbar (replaces white rounded Raed bar) */
+  .s-catalog-toolbar {
+    background-color: var(--layan-surface) !important;
+    border: 1px solid var(--layan-border) !important;
+    border-radius: 0 !important;
+    color: rgba(255, 255, 255, 0.85);
+
+    .s-catalog-toolbar__options {
+      border-color: var(--layan-border);
+    }
+
+    .s-catalog-toolbar__sort,
+    .s-catalog-toolbar__filters-toggle,
+    .s-catalog-toolbar__filters-trigger {
+      color: rgba(255, 255, 255, 0.86) !important;
+      &:hover {
+        background-color: rgba(212, 175, 55, 0.1) !important;
+        color: var(--layan-accent) !important;
+      }
+    }
+
+    .s-catalog-toolbar__views button {
+      color: var(--layan-text-muted);
+      &[aria-pressed='true'],
+      &:hover {
+        background-color: rgba(212, 175, 55, 0.14) !important;
+        color: var(--layan-accent) !important;
+      }
+    }
+  }
+
+  /* Sidebar & Mobile Filters Panel */
+  #filters-menu,
+  #filters-menu-mobile {
+    .s-filters-widget-container {
+      border-color: var(--layan-border);
+      color: rgba(255, 255, 255, 0.85);
+    }
+  }
+
+  /* Luxury Dark Mobile Bottom Navigation Bar */
+  .mobile-bottom-bar {
+    background: rgba(12, 11, 10, 0.96) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--layan-border-accent) !important;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
+
+    .mobile-bottom-bar__item,
+    a,
+    button {
+      color: rgba(255, 255, 255, 0.72) !important;
+
+      &.is-active,
+      &[aria-current='page'],
+      &:hover {
+        color: var(--layan-accent) !important;
+      }
+    }
+  }
+
+  /* Inner Pages Unified Dark Surfaces (Account, Orders, Blog, Brands, Loyalty, Thank You) */
+  .product-entry,
+  .s-comments-product,
+  .brand-card,
+  .blog-card,
+  .account-card,
+  .order-card,
+  .loyalty-card,
+  .s-block--full-bg {
+    background-color: var(--layan-surface) !important;
+    border-color: var(--layan-border) !important;
+    color: rgba(255, 255, 255, 0.88);
   }
 }
 

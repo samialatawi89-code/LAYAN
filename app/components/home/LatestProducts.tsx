@@ -16,9 +16,8 @@ export interface LatestProductsProps {
 }
 
 export function LatestProducts({ data }: LatestProductsProps) {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const nextRef = useRef<string | null>(null);
-  const isAr = locale === 'ar';
 
   const loader = useCallback(async () => {
     const result = await product.list({ source: 'latest', ...parseNextPageToken(nextRef.current) });
@@ -26,12 +25,10 @@ export function LatestProducts({ data }: LatestProductsProps) {
     return result;
   }, []);
 
-  const heading = data.title || (isAr ? 'مختارات ليان الحصرية' : 'SELECTED PIECES');
+  const heading = data.title || t('layan.catalog.title', 'SELECTED PIECES');
   const subtitle =
     data.subtitle ||
-    (isAr
-      ? 'مختارات حصرية من أرقى ابتكارات الموسم المتوفرة بكميات محدودة جداً'
-      : 'Exclusive seasonal creations crafted in limited quantities');
+    t('layan.catalog.subtitle', 'Exclusive seasonal creations crafted in limited quantities');
 
   return (
     <div className="layan-catalog-section">

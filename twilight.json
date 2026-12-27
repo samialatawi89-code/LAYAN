@@ -179,38 +179,6 @@
             ]
         },
         {
-            "id": "header_layout",
-            "type": "items",
-            "format": "dropdown-list",
-            "icon": "sicon-layout-01",
-            "label": "تخطيط رأس الصفحة",
-            "description": "الافتراضي: شريط علوي (روابط + اللغة والعملة والفروع) وقائمة رئيسية أفقية. المبسّط: لوجو في المنتصف وزر قائمة منسدلة.",
-            "source": "Manual",
-            "required": true,
-            "selected": [
-                {
-                    "label": "الافتراضي (Default)",
-                    "value": "default",
-                    "key": "header-layout-default"
-                }
-            ],
-            "options": [
-                {
-                    "label": "الافتراضي (Default)",
-                    "value": "default",
-                    "key": "header-layout-default"
-                },
-                {
-                    "label": "المبسّط (Lite)",
-                    "value": "lite",
-                    "key": "header-layout-lite"
-                }
-            ],
-            "groups": [
-                "header"
-            ]
-        },
-        {
             "type": "boolean",
             "icon": "sicon-toggle-off",
             "label": "عرض القائمة الرئيسية في سطر واحد مع قائمة «المزيد»",
@@ -220,60 +188,6 @@
             "required": false,
             "value": true,
             "selected": true,
-            "conditions": [
-                {
-                    "id": "header_layout",
-                    "operation": "=",
-                    "value": "default"
-                }
-            ],
-            "groups": [
-                "header"
-            ]
-        },
-        {
-            "type": "boolean",
-            "icon": "sicon-toggle-off",
-            "label": "عرض معلومات المتجر أسفل الشريط الرئيسي",
-            "description": "اسم المتجر ووصفه وروابط التواصل الاجتماعي وبيانات التواصل أسفل اللوجو (في رأس الصفحة المبسّط فقط)",
-            "id": "header_show_store_info",
-            "format": "switch",
-            "required": false,
-            "value": false,
-            "selected": false,
-            "conditions": [
-                {
-                    "id": "header_layout",
-                    "operation": "=",
-                    "value": "lite"
-                }
-            ],
-            "groups": [
-                "header"
-            ]
-        },
-        {
-            "type": "boolean",
-            "icon": "sicon-toggle-off",
-            "label": "عرض معلومات المتجر في الصفحة الرئيسية فقط",
-            "description": "عند إلغاء التفعيل تظهر معلومات المتجر في جميع الصفحات",
-            "id": "header_store_info_home_only",
-            "format": "switch",
-            "required": false,
-            "value": true,
-            "selected": true,
-            "conditions": [
-                {
-                    "id": "header_layout",
-                    "operation": "=",
-                    "value": "lite"
-                },
-                {
-                    "id": "header_show_store_info",
-                    "operation": "=",
-                    "value": true
-                }
-            ],
             "groups": [
                 "header"
             ]
@@ -316,20 +230,6 @@
             "required": false,
             "value": true,
             "selected": false,
-            "groups": [
-                "header"
-            ]
-        },
-        {
-            "type": "boolean",
-            "icon": "sicon-toggle-off",
-            "label": "عرض روابط الصفحات الهامة في الشريط العلوي",
-            "description": "مثل صفحة الهبوط ، المدونة ،الصفحات التعريفية",
-            "id": "important_links",
-            "format": "switch",
-            "required": false,
-            "value": true,
-            "selected": true,
             "groups": [
                 "header"
             ]
@@ -709,17 +609,6 @@
             "required": false
         },
         {
-            "id": "header_show_topnav",
-            "type": "boolean",
-            "format": "switch",
-            "icon": "sicon-toggle-off",
-            "label": "إظهار الشريط العلوي الإضافي فوق الهيدر",
-            "description": "يُفضّل إيقافه للحفاظ على هيدر نحيف وأنيق بأسلوب الهوت كوتور",
-            "value": false,
-            "selected": false,
-            "required": false
-        },
-        {
             "id": "announcement_bar_enabled",
             "type": "boolean",
             "format": "switch",
@@ -873,6 +762,7 @@
             },
             "icon": "sicon-image-carousel",
             "path": "home.layan-editorial-hero",
+            "image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
             "is_default": true,
             "fields": [
                 {
@@ -1025,6 +915,7 @@
             },
             "icon": "sicon-award-ribbon",
             "path": "home.layan-brand-statements",
+            "image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
             "fields": [
                 {
                     "type": "string",
@@ -1104,6 +995,7 @@
             },
             "icon": "sicon-image",
             "path": "home.layan-spotlight-banner",
+            "image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
             "fields": [
                 {
                     "type": "string",
@@ -1112,7 +1004,7 @@
                     "label": "صورة العرض",
                     "format": "image",
                     "required": true,
-                    "value": null
+                    "value": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg"
                 },
                 {
                     "type": "string",
@@ -1190,6 +1082,7 @@
             },
             "icon": "sicon-calendar-time",
             "path": "home.layan-drop-countdown",
+            "image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
             "fields": [
                 {
                     "type": "string",
@@ -3097,15 +2990,16 @@
             ],
             "values": [
                 {
-                    "id": "raed",
+                    "id": "layan",
                     "name": {
-                        "ar": "رائد",
-                        "en": "Raed"
+                        "ar": "ليان كوتور",
+                        "en": "Layan Couture"
                     },
                     "colors": {
-                        "background": "#ffffff",
-                        "surface": "#ffffff",
-                        "text": "#231f1e"
+                        "primary": "#d4af37",
+                        "background": "#0c0b0a",
+                        "surface": "#141312",
+                        "text": "#ffffff"
                     }
                 },
                 {
@@ -3163,7 +3057,7 @@
             ]
         }
     },
-    "support_url": "https://salla.com/",
+    "support_url": "https://github.com/samialatawi89-code/LAYAN/issues",
     "description": {
         "ar": "ثيم ليان الداكن الفاخر للأزياء والهوت كوتور (React) — تصميم عصري مرن يدعم التحكم بمكان الشعار وحزم الألوان الفاخرة ومكوّنات بيعية متقدمة لمتاجر سلة",
         "en": "Layan Dark Haute Couture React Theme for Salla — luxury fashion design with flexible logo positioning, color presets, and high-converting storefront components"
