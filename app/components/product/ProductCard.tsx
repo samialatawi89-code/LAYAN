@@ -1,110 +1,182 @@
-import { useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
-import { createPortal } from 'react-dom';
-import { ProductCard as EngineProductCard } from '@salla.sa/twilight-theme-engine/product';
+import { useMemo, type ComponentProps } from 'react';
+import type { ProductCard as EngineProductCard } from '@salla.sa/twilight-theme-engine/product';
+import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
-import { registerNativeBookingHook } from '../../lib/nativeBooking';
+import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
+import { SallaAddProductButton } from '@salla.sa/twilight-components-react/add-product-button';
 import { withImageFallback } from '../../lib/productImage';
-import { withPriceDash } from '../../lib/priceDash';
-import { useShowPriceAsDash } from './PriceAmount';
+import { PriceAmount } from './PriceAmount';
 import { WishlistHeartButton } from './WishlistHeartButton';
 
 type ProductCardProps = ComponentProps<typeof EngineProductCard>;
 
-/**
- * Thin wrapper over the engine `ProductCard`.
- *
- * After mount (and whenever the lazily-hydrated bits appear):
- *  - sets `display: none` inline on a vertical card's own image-corner
- *    wishlist button (a plain style mutation on an existing node — safe,
- *    unlike moving it; see below), and portals a theme-owned wishlist button
- *    into `.s-product-card-content-footer` instead. Hiding it inline rather
- *    than only through `04-components/product.scss` keeps this component
- *    correct on its own — that stylesheet's rule hides it too, from the
- *    first paint.
- *  - The engine's button is a React-owned node; physically moving it there
- *    with `appendChild` (the previous approach) left React still tracking it
- *    as a child of the image container, so on unmount (e.g. navigating away)
- *    React tried to `removeChild` it from a parent it was no longer inside,
- *    throwing `NotFoundError`. A portal keeps this button fully React-managed
- *    at its real DOM location instead.
- *  - sets `loader-position="center"` on the add-to-cart button (grid + list).
- * A product with no photo shows the theme's placeholder, as the Twig card does
- * (the engine `Image` renders nothing without a `src`).
- * Inside the Salla app, a booking product's "Book now" fires `mobile::booking.open`
- * instead of opening the booking page (`lib/nativeBooking.ts`).
- * Styling: `04-components/product.scss`.
- */
-export function ProductCard(props: ProductCardProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [footerEl, setFooterEl] = useState<HTMLElement | null>(null);
-  const showPriceAsDash = useShowPriceAsDash();
-  const { product, isPlaceholder } = useMemo(() => {
-    const withImage = withImageFallback(props.product);
-    return { ...withImage, product: withPriceDash(withImage.product, showPriceAsDash) };
-  }, [props.product, showPriceAsDash]);
-
-  useEffect(() => {
-    registerNativeBookingHook();
-    const root = ref.current;
-    if (!root) return;
-
-    const sync = () => {
-      root.querySelectorAll<HTMLElement>('salla-add-product-button').forEach((el) => {
-        // engine ships the card button fill="outline"; make it solid + centre its spinner
-        el.setAttribute('fill', 'solid');
-        el.setAttribute('loader-position', 'center');
-      });
-
-      const vertical = root.querySelector<HTMLElement>('.s-product-card-vertical');
-      if (!vertical) return;
-
-      const originalWishlistBtn = vertical.querySelector<HTMLElement>(
-        '.s-product-card-image .s-product-card-wishlist-btn'
-      );
-      if (originalWishlistBtn) originalWishlistBtn.style.display = 'none';
-
-      setFooterEl(vertical.querySelector<HTMLElement>('.s-product-card-content-footer'));
-    };
-
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(root, { childList: true, subtree: true });
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      style={{ display: 'contents' }}
-      data-image-placeholder={isPlaceholder ? 'true' : undefined}
-    >
-      <EngineProductCard {...props} product={product} />
-      {footerEl &&
-        createPortal(
-          // List responses send the id as a numeric string; the wishlist holds numbers.
-          <FooterWishlistButton productId={Number(props.product.id)} />,
-          footerEl
-        )}
-    </div>
-  );
+interface ProductExtra {
+  id: number | string;
+  name?: string;
+  url?: string;
+  subtitle?: string;
+  promotion_title?: string;
+  status?: string;
+  type?: string;
+  quantity?: number | null;
+  is_out_of_stock?: boolean;
+  is_on_sale?: boolean;
+  price?: number | { amount?: number; currency?: string };
+  sale_price?: number | { amount?: number; currency?: string };
+  regular_price?: number | { amount?: number; currency?: string };
+  currency?: string;
+  image?: { url?: string; alt?: string };
+  thumbnail?: string;
+  images?: Array<{ url?: string; type?: string }>;
+  category?: { name?: string };
+  preorder?: { label?: string };
 }
 
-/** Same button the engine renders for `horizontal`/`fullImage` layouts
- * (`ProductCardContent`, theme-engine) — reused here for `vertical`, which
- * the engine only ever places in the image corner. */
-function FooterWishlistButton({ productId }: { productId: number }) {
-  const { t } = useTranslation();
+function numericAmount(val: number | { amount?: number } | undefined): number {
+  if (typeof val === 'number') return val;
+  if (val && typeof val === 'object' && typeof val.amount === 'number') return val.amount;
+  const parsed = Number(val);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+export function ProductCard(props: ProductCardProps) {
+  const { currency } = useTwilight();
+  const { t, locale } = useTranslation();
   const wishlist = useWishlist();
+
+  const { product, isPlaceholder } = useMemo(
+    () => withImageFallback(props.product),
+    [props.product]
+  );
+
+  const p = product as unknown as ProductExtra;
+  const productId = Number(p.id);
   const inWishlist = wishlist.has(productId);
+  const currCode = p.currency || currency?.code || 'SAR';
+
+  const primaryImg = p.image?.url || p.thumbnail || '';
+  const secondImg = useMemo(() => {
+    if (!Array.isArray(p.images)) return '';
+    const found = p.images.find(
+      (img) => img?.url && img.url !== primaryImg && img.type !== 'video'
+    );
+    return found?.url || '';
+  }, [p.images, primaryImg]);
+
+  const saleAmt = numericAmount(p.sale_price);
+  const regularAmt = numericAmount(p.regular_price);
+  const baseAmt = numericAmount(p.price);
+  const displayPrice = p.is_on_sale && saleAmt > 0 ? saleAmt : baseAmt;
+  const splitAmt = displayPrice > 0 ? Math.round((displayPrice / 4) * 10) / 10 : 0;
+
+  const badgeText = p.preorder?.label || p.promotion_title || '';
+  const isLowStock =
+    !p.is_out_of_stock && typeof p.quantity === 'number' && p.quantity > 0 && p.quantity <= 5;
+  const productUrl = p.url || `/p${p.id}`;
+  const isAr = locale === 'ar';
 
   return (
-    <WishlistHeartButton
-      productId={productId}
-      ariaLabel={t('pages.wishlist.toggle', 'Add or remove to wishlist')}
-      pressed={inWishlist}
-      className={`s-product-card-wishlist-btn animated ${inWishlist ? 's-product-card-wishlist-added pulse-anime' : 'not-added un-favorited'}`}
-      onClick={() => wishlist.toggle(productId)}
-    />
+    <article
+      className="layan-editorial-card s-product-card-entry"
+      data-image-placeholder={isPlaceholder ? 'true' : undefined}
+    >
+      <div className={`layan-editorial-card__media${secondImg ? ' has-hover-img' : ''}`}>
+        <Link to={productUrl} className="layan-editorial-card__img-link" aria-label={p.name || 'Product'}>
+          <img
+            src={primaryImg}
+            alt={p.image?.alt || p.name || ''}
+            loading="lazy"
+            className="layan-editorial-card__img layan-editorial-card__img--primary"
+          />
+          {secondImg && (
+            <img
+              src={secondImg}
+              alt={p.name || ''}
+              loading="lazy"
+              className="layan-editorial-card__img layan-editorial-card__img--hover"
+            />
+          )}
+        </Link>
+
+        {badgeText && <span className="layan-editorial-card__tag">{badgeText}</span>}
+
+        {isLowStock && (
+          <span className="layan-editorial-card__scarcity">
+            <i className="sicon-fire" aria-hidden="true" />{' '}
+            {isAr ? `متبقي ${p.quantity} قطع` : `Only ${p.quantity} left`}
+          </span>
+        )}
+
+        <div className="layan-editorial-card__wishlist">
+          <WishlistHeartButton
+            productId={productId}
+            ariaLabel={t('pages.wishlist.toggle', 'Add or remove to wishlist')}
+            pressed={inWishlist}
+            className={`s-product-card-wishlist-btn animated ${inWishlist ? 's-product-card-wishlist-added pulse-anime' : 'not-added un-favorited'}`}
+            onClick={() => wishlist.toggle(productId)}
+          />
+        </div>
+
+        {!(props as { hideAddBtn?: boolean; hideAddButton?: boolean }).hideAddBtn && (
+          <div className="layan-editorial-card__quick-buy">
+            <SallaAddProductButton
+              product-id={String(p.id)}
+              product-status={p.status || 'sale'}
+              product-type={p.type || 'product'}
+              fill="solid"
+              width="wide"
+              loader-position="center"
+            >
+              <span>
+                {p.is_out_of_stock
+                  ? t('pages.products.out_of_stock', 'Out of Stock')
+                  : t('pages.products.add_to_cart', 'Add to Cart')}
+              </span>
+            </SallaAddProductButton>
+          </div>
+        )}
+      </div>
+
+      <div className="layan-editorial-card__meta">
+        {(p.subtitle || p.category?.name) && (
+          <span className="layan-editorial-card__category">
+            {p.subtitle || p.category?.name}
+          </span>
+        )}
+
+        <h3 className="layan-editorial-card__title">
+          <Link to={productUrl}>{p.name}</Link>
+        </h3>
+
+        <div className="layan-editorial-card__price-row">
+          <span className={`layan-editorial-card__price${p.is_on_sale ? ' is-sale' : ''}`}>
+            <PriceAmount amount={displayPrice} currency={currCode} />
+          </span>
+          {p.is_on_sale && regularAmt > displayPrice && (
+            <span className="layan-editorial-card__original">
+              <PriceAmount amount={regularAmt} currency={currCode} />
+            </span>
+          )}
+        </div>
+
+        {splitAmt > 0 && (
+          <div className="layan-editorial-card__split">
+            <i className="sicon-credit-card" aria-hidden="true" />
+            <span>
+              {isAr ? (
+                <>
+                  أو 4 دفعات بقيمة <b><PriceAmount amount={splitAmt} currency={currCode} /></b> مع تمارا / تابي
+                </>
+              ) : (
+                <>
+                  Or 4 payments of <b><PriceAmount amount={splitAmt} currency={currCode} /></b>
+                </>
+              )}
+            </span>
+          </div>
+        )}
+      </div>
+    </article>
   );
 }

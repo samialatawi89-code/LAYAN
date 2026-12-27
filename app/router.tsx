@@ -34,15 +34,18 @@ import { LayanBrandStatements } from './components/home/LayanBrandStatements';
 import { LayanSpotlightBanner } from './components/home/LayanSpotlightBanner';
 import { LayanDropCountdown } from './components/home/LayanDropCountdown';
 import { registerThemeHooks } from './hooks';
+import { ProductCard } from './components/product/ProductCard';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
 
 const ProductListPage = lazy(() =>
   import('./components/product/ProductListPage').then((m) => ({ default: m.ProductListPage }))
 );
 
-// Register theme-level hooks (AddProductToast, DigitalFilesSettings, etc.)
+// Register theme-level hooks (AddProductToast, DigitalFilesSettings, LayanSizeGuide, LayanVipStylist)
 registerThemeHooks();
 
+registry.register('product:card', ProductCard);
+registry.override('product:card', ProductCard);
 registry.register('product:list-page', ProductListPage);
 registry.register('product:list-skeleton', ProductListSkeleton);
 

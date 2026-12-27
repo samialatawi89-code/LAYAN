@@ -3,15 +3,16 @@
   "settings": {
     "dark_mode": "dark",
     "logo_dark": "/__twilight/preview/image/1cd5df91dd51c5c2.png",
-    "dark_mode_toggle": true,
-    "product_card_layout": "horizontal",
-    "product_card_img_ratio": "auto",
+    "dark_mode_toggle": false,
+    "product_card_layout": "vertical",
+    "product_card_img_ratio": "portrait",
     "header_layout": "default",
     "enable_more_menu": true,
     "header_show_store_info": false,
     "header_store_info_home_only": true,
-    "header_is_sticky": false,
+    "header_is_sticky": true,
     "header_show_wishlist": true,
+    "header_show_topnav": false,
     "topnav_is_dark": true,
     "important_links": true,
     "squar_photo_bg_image_size": "cover",
@@ -27,38 +28,93 @@
     "product_options_collapsible": true,
     "show_tags": true,
     "slider_background_size": "cover",
-    "imageZoom": false,
+    "imageZoom": true,
     "layan_color_preset": "dark-gold",
-    "header_logo_position": "start",
+    "header_logo_position": "center",
     "header_logo_height": 42,
+    "header_logo_style": "typography",
+    "header_logo_text": "LAYAN",
+    "header_logo_tagline": "HAUTE COUTURE",
     "header_transparent_hero": true,
     "announcement_bar_enabled": true,
-    "announcement_bar_text": "LAYAN HAUTE COUTURE • شحن خاص لجميع أنحاء المملكة",
+    "announcement_bar_text": "LAYAN HAUTE COUTURE • خريف وشتاء ٢٠٢٦ • شحن خاص لجميع أنحاء المملكة",
     "announcement_bar_url": "",
     "mobile_products_columns": "2",
     "size_guide_enabled": false,
     "size_guide_label": "دليل المقاسات",
     "size_guide_image": "",
-    "vip_stylist_enabled": false,
-    "vip_stylist_phone": "",
-    "vip_stylist_label": "مستشارة الأناقة VIP"
+    "vip_stylist_enabled": true,
+    "vip_stylist_phone": "966500000000",
+    "vip_stylist_label": "مستشارة الأزياء VIP"
   },
   "layout": [
     {
-      "id": "b-d299a437857c",
+      "id": "b-layan-hero-01",
       "path": "layan-editorial-hero",
       "fields": {
         "key": "layan-editorial-hero-01",
         "image": "/__twilight/preview/image/146cbb6e8edcc8cb.jpg",
         "video_url": "",
+        "hero_height": "full",
         "badge": "THE WINTER COUTURE 2026",
         "title": "سحر الحضور وفخامة التفاصيل",
-        "subtitle": "تصاميم كوتور صُنعت بإتقان لتعكس هيبة وأناقة المرأة العصرية.",
+        "subtitle": "تصاميم كوتور صُنعت بإتقان لا مثيل له لتعكس هيبة وأناقة المرأة العصرية. قطع نادرة تُحاك بكل شغف لتخليد أرقى اللحظات.",
         "cta_label": "استكشاف المجموعة",
         "cta_url": "",
-        "secondary_label": "",
+        "secondary_label": "حجز موعد قياس",
         "secondary_url": "",
         "without_overlay": false
+      }
+    },
+    {
+      "id": "b-layan-statements-02",
+      "path": "layan-brand-statements",
+      "fields": {
+        "key": "layan-brand-statements-02",
+        "title": "",
+        "items": [
+          {
+            "icon": "sicon-star2",
+            "title": "أقمشة نادرة وخاصة",
+            "description": "حرير وتطريزات مستوردة من أعرق بيوت الموضة في باريس وميلانو."
+          },
+          {
+            "icon": "sicon-scissors",
+            "title": "خياطة كوتور يدوية",
+            "description": "كل قطعة تخضع لعشرات الساعات من الشك اليدوي والقص الدقيق."
+          },
+          {
+            "icon": "sicon-gift",
+            "title": "خدمة التوصيل الملكي",
+            "description": "تغليف فاخر مع تجربة فك صندوق مهيبة ومندوب خاص للمقاسات."
+          },
+          {
+            "icon": "sicon-shield-check",
+            "title": "دعم سلة وضمان الدفع",
+            "description": "جاهز للدفع الفوري عبر آبل باي، تمارا، وبطاقات مدى بكل أمان."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-layan-products-03",
+      "path": "latest-products",
+      "fields": {
+        "title": "SELECTED PIECES"
+      }
+    },
+    {
+      "id": "b-layan-spotlight-04",
+      "path": "layan-spotlight-banner",
+      "fields": {
+        "key": "layan-spotlight-banner-03",
+        "image": "/__twilight/preview/image/146cbb6e8edcc8cb.jpg",
+        "badge": "THE ATELIER STORY",
+        "title": "قصتنا مع الفخامة لا تعرف المساومة",
+        "description": "نؤمن في دار ليان بأن الفستان ليس مجرد قطعة قماش، بل هو حكاية حضور وتاج للأنوثة. نختار خطوطنا وألواننا لنمنح كل سيدة شعوراً بالتفرد والرفعة.",
+        "cta_label": "اكتشفي قصة الدار",
+        "cta_url": "",
+        "reverse_layout": false
       }
     }
   ]
