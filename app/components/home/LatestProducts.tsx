@@ -5,31 +5,20 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { parseNextPageToken, product } from '@salla.sa/twilight-theme-engine/api/product';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { ProductCard } from '../product';
-import { useProductCardLayout } from '../../hooks/useProductCardLayout';
 
 export interface LatestProductsProps {
   data: {
     title?: string;
+    subtitle?: string;
     priority?: boolean;
     [key: string]: unknown;
   };
 }
 
-/**
- * `latest-products` home block — the store's newest products, loading more as
- * the customer scrolls. The engine shows it when the merchant placed no blocks.
- *
- * Fork of the engine block — identical markup and data flow, only swapped to the
- * theme's {@link ProductCard} wrapper so these cards match every other product
- * list (solid add-to-cart button, wishlist in the footer).
- * Registered in `app/router.tsx`.
- *
- * Upgrade notes: `FORKS.md`.
- */
 export function LatestProducts({ data }: LatestProductsProps) {
-  const { t } = useTranslation();
-  const layout = useProductCardLayout();
+  const { t, locale } = useTranslation();
   const nextRef = useRef<string | null>(null);
+  const isAr = locale === 'ar';
 
   const loader = useCallback(async () => {
     const result = await product.list({ source: 'latest', ...parseNextPageToken(nextRef.current) });
@@ -37,18 +26,30 @@ export function LatestProducts({ data }: LatestProductsProps) {
     return result;
   }, []);
 
+  const heading = data.title || (isAr ? 'مختارات ليان الحصرية' : 'SELECTED PIECES');
+  const subtitle =
+    data.subtitle ||
+    (isAr
+      ? 'مختارات حصرية من أرقى ابتكارات الموسم المتوفرة بكميات محدودة جداً'
+      : 'Exclusive seasonal creations crafted in limited quantities');
+
   return (
-    <>
-      <div className="s-block__title">
-        <h2>{data.title || t('blocks.home.latest_products', 'Latest Products')}</h2>
+    <div className="layan-catalog-section">
+      <div className="layan-catalog-header">
+        <div className="layan-catalog-header__titles">
+          <span className="layan-catalog-header__eyebrow">HAUTE COUTURE</span>
+          <h2 className="layan-catalog-header__title">{heading}</h2>
+          <p className="layan-catalog-header__sub">{subtitle}</p>
+        </div>
       </div>
+
       <SallaProductsList<Product>
         loader={loader}
         mode="infinite"
-        itemsClassName={`s-products-list-${layout}-cards`}
+        itemsClassName="layan-editorial-grid"
         skeleton={<ProductCardSkeleton />}
         skeletonType="item"
-        skeletonCount={8}
+        skeletonCount={4}
         empty={
           <NoContent
             icon="sicon-shopping-bag"
@@ -62,12 +63,12 @@ export function LatestProducts({ data }: LatestProductsProps) {
             <ProductCard
               key={item.id}
               product={item}
-              layout={layout}
+              layout="vertical"
               imagePriority={!!data.priority && index < 2}
             />
           ))
         }
       </SallaProductsList>
-    </>
+    </div>
   );
 }

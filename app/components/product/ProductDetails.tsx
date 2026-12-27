@@ -44,10 +44,11 @@ export function ProductDetails({
   barcode = product.barcode,
   showTags = true,
 }: ProductDetailsProps) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const { store } = useTwilight();
   const hydrated = useHydrated();
   const isMobile = useMobileViewport();
+  const isAr = locale === 'ar';
 
   // Context for all product hooks - contains product data
   const productHookContext = { product };
@@ -104,6 +105,22 @@ export function ProductDetails({
       <ProductPrice product={product} />
 
       <ProductDescription product={product} />
+
+      {/* Layan Luxury Atelier Trust Assurance Strip */}
+      <div className="layan-product-trust-strip">
+        <div className="layan-product-trust-strip__item">
+          <i className="sicon-gift" aria-hidden="true" />
+          <span>{isAr ? 'تغليف ملكي فاخر' : 'Luxury Packaging'}</span>
+        </div>
+        <div className="layan-product-trust-strip__item">
+          <i className="sicon-shipping-fast" aria-hidden="true" />
+          <span>{isAr ? 'شحن سريع ومؤمّن' : 'Express Insured Shipping'}</span>
+        </div>
+        <div className="layan-product-trust-strip__item">
+          <i className="sicon-shield-check" aria-hidden="true" />
+          <span>{isAr ? 'استبدال مرن ودفع آمن' : 'Flexible Exchange & Secure Pay'}</span>
+        </div>
+      </div>
 
       {/* Metadata / specs — mobile only. On `md`+ it renders under the gallery
           slider instead (`ProductGallery`) — same hydration-gated mounting

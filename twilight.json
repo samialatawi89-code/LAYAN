@@ -838,6 +838,30 @@
             "label": "نص زر مستشارة الأناقة",
             "value": "مستشارة الأناقة VIP",
             "required": false
+        },
+        {
+            "id": "low_stock_threshold",
+            "type": "number",
+            "format": "integer",
+            "icon": "sicon-fire",
+            "label": "حد إظهار شارة الندرة على صور المنتجات (متبقي X قطع)",
+            "description": "تظهر الشارة تلقائياً عندما تكون الكمية أقل من أو تساوي هذا الرقم (ضع 0 للإخفاء)",
+            "value": 5,
+            "minimum": 0,
+            "maximum": 50,
+            "required": false
+        },
+        {
+            "id": "free_shipping_threshold",
+            "type": "number",
+            "format": "integer",
+            "icon": "sicon-shipping-fast",
+            "label": "حد الشحن الملكي المجاني في شريط السلة (ر.س)",
+            "description": "يعرض شريط تقدم ذهبي في السلة يحفّز العميل على إكمال الطلب للحصول على الشحن المجاني",
+            "value": 500,
+            "minimum": 0,
+            "maximum": 10000,
+            "required": false
         }
     ],
     "components": [

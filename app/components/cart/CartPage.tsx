@@ -28,8 +28,8 @@ function isNotFound(error: unknown): boolean {
  * (404) is dropped from the SDK and shown empty. Upgrade notes: `FORKS.md`.
  */
 function CartPageContent({ page }: CartPageProps) {
-  const { store } = useTwilight();
-  const { t } = useTranslation();
+  const { store, theme, currency } = useTwilight();
+  const { t, locale } = useTranslation();
   const queryClient = useQueryClient();
   // Tells the SDK this is the cart page on a direct load, so `<salla-product-options>`
   // pre-checks each item's selected option.
@@ -121,16 +121,64 @@ function CartPageContent({ page }: CartPageProps) {
     );
   }
 
+  const isAr = locale === 'ar';
+  const freeShipThreshold =
+    Number((theme?.settings as { free_shipping_threshold?: number } | undefined)?.free_shipping_threshold) || 500;
+  const rawTotal = (cartData as unknown as { sub_total?: number; total?: number }).sub_total ??
+    (cartData as unknown as { total?: number }).total ?? 0;
+  const cartAmount = Number(rawTotal) || 0;
+  const remaining = Math.max(0, Math.round(freeShipThreshold - cartAmount));
+  const progressPct = Math.min(100, Math.round((cartAmount / freeShipThreshold) * 100));
+  const currCode = currency?.code || 'SAR';
+
   return (
-    <div className="container">
+    <div className="container layan-cart-page">
       {/* Analytics — no visible UI, fires GTM checkout events */}
       <SeoCartWidget cart={cartData} />
 
       <Breadcrumb page={page} />
-      <h1 className="sr-only">{t('common.titles.cart', 'Cart')}</h1>
+      <div className="layan-cart-page__header">
+        <span className="layan-catalog-header__eyebrow">LAYAN ATELIER BAG</span>
+        <h1 className="layan-cart-page__title">
+          {isAr ? 'حقيبة التسوق الفاخرة' : t('common.titles.cart', 'Shopping Bag')}
+        </h1>
+      </div>
       <SallaConditionalOffer />
 
       <HookSlot name="cart:start" />
+
+      {/* Royal Free Shipping Golden Progress Bar */}
+      {freeShipThreshold > 0 && (
+        <div className="layan-shipping-bar">
+          <div className="layan-shipping-bar__text">
+            <i className="sicon-award-ribbon" aria-hidden="true" />
+            <span>
+              {remaining === 0 ? (
+                isAr ? (
+                  <>
+                    أنتِ مؤهلة لـ <b>الشحن الملكي المجاني والتغليف الفاخر ✨</b>
+                  </>
+                ) : (
+                  <>
+                    You unlocked <b>Complimentary Royal Shipping &amp; Luxury Packaging ✨</b>
+                  </>
+                )
+              ) : isAr ? (
+                <>
+                  أضيفي <b>{remaining} {currCode}</b> للحصول على <b>الشحن الملكي المجاني والتغليف الفاخر</b>
+                </>
+              ) : (
+                <>
+                  Add <b>{remaining} {currCode}</b> more for <b>Complimentary Royal Shipping</b>
+                </>
+              )}
+            </span>
+          </div>
+          <div className="layan-shipping-bar__track">
+            <div className="layan-shipping-bar__fill" style={{ width: `${progressPct}%` }} />
+          </div>
+        </div>
+      )}
 
       <div className="pt-5 flex flex-col items-start lg:flex-row pb-6 lg:pb-20">
         <div className="main-content w-full lg:w-[calc(100%-384px)]">
