@@ -647,6 +647,57 @@
             "required": false
         },
         {
+            "id": "header_logo_style",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "نمط الشعار في الهيدر",
+            "description": "اختر بين عرض صورة الشعار أو عرض شعار نصي فاخر بأسلوب الهوت كوتور",
+            "icon": "sicon-typography",
+            "selected": [
+                {
+                    "label": "صورة الشعار (الافتراضي)",
+                    "value": "image",
+                    "key": "layan-logo-style-image"
+                }
+            ],
+            "options": [
+                {
+                    "label": "صورة الشعار (الافتراضي)",
+                    "value": "image",
+                    "key": "layan-logo-style-image"
+                },
+                {
+                    "label": "شعار نصي فاخر (Haute Couture)",
+                    "value": "typography",
+                    "key": "layan-logo-style-typography"
+                }
+            ],
+            "source": "Manual",
+            "required": false
+        },
+        {
+            "id": "header_logo_text",
+            "type": "string",
+            "format": "text",
+            "multilanguage": true,
+            "icon": "sicon-format-text-alt",
+            "label": "نص الشعار الفاخر (عند اختيار النمط النصي)",
+            "placeholder": "LAYAN",
+            "value": "LAYAN",
+            "required": false
+        },
+        {
+            "id": "header_logo_tagline",
+            "type": "string",
+            "format": "text",
+            "multilanguage": true,
+            "icon": "sicon-format-text-alt",
+            "label": "السطر الفرعي الذهبي أسفل الشعار النصي",
+            "placeholder": "HAUTE COUTURE",
+            "value": "HAUTE COUTURE",
+            "required": false
+        },
+        {
             "id": "header_transparent_hero",
             "type": "boolean",
             "format": "switch",
@@ -793,20 +844,50 @@
                     "type": "string",
                     "icon": "sicon-image",
                     "id": "image",
-                    "label": "صورة الخلفية (أو غلاف الفيديو)",
+                    "label": "صورة البنر (أو غلاف الفيديو)",
+                    "description": "ارفع صورة عالية الدقة لعرضها كخلفية رئيسية (تظهر أيضاً كغلاف قبل تشغيل الفيديو)",
                     "format": "image",
                     "required": true,
-                    "value": null
+                    "value": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg"
                 },
                 {
                     "type": "string",
-                    "icon": "sicon-video-camera",
+                    "icon": "sicon-video",
                     "id": "video_url",
-                    "label": "رابط فيديو خلفي MP4 (اختياري)",
-                    "format": "text",
-                    "placeholder": "https://.../runway.mp4",
+                    "label": "رابط فيديو الخلفية — MP4 أو YouTube (اختياري)",
+                    "description": "أضف رابط فيديو مباشر (MP4 / WebM) أو رابط يوتيوب ليشتغل تلقائياً بدون صوت في خلفية البنر",
+                    "format": "url",
+                    "placeholder": "https://www.youtube.com/watch?v=... أو https://.../video.mp4",
                     "required": false,
                     "value": null
+                },
+                {
+                    "id": "hero_height",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "ارتفاع البنر الرئيسي",
+                    "icon": "sicon-pencil-ruler",
+                    "selected": [
+                        {
+                            "label": "كامل الشاشة (سينمائي)",
+                            "value": "full",
+                            "key": "layan-hero-full"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "كامل الشاشة (سينمائي)",
+                            "value": "full",
+                            "key": "layan-hero-full"
+                        },
+                        {
+                            "label": "متوسط",
+                            "value": "medium",
+                            "key": "layan-hero-medium"
+                        }
+                    ],
+                    "source": "Manual",
+                    "required": false
                 },
                 {
                     "type": "string",

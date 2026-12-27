@@ -117,22 +117,52 @@ html.dark .theme-layan {
   }
 }
 
-/* Configurable Logo Size & Flexible Logo Position (Center vs Right/Start) */
+/* Configurable Logo Size, Editorial Typography Logo & Flexible Position */
 .theme-layan .site-header__brand img {
   max-height: var(--layan-logo-height, 44px);
   width: auto;
   object-fit: contain;
 }
 
-@media (min-width: 1024px) {
-  .theme-layan.layan-logo-center .site-header--default .site-header__bar-inner {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+.layan-brand-typo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.05;
+
+  &__title {
+    font-family: var(--layan-font-serif);
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--layan-text);
+    margin: 0;
+  }
+
+  &__tagline {
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--layan-accent);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+}
+
+/* Flexible Logo Position (Center vs Right/Start) starting from 768px (md+)
+   so it works reliably both on desktop and inside Salla's split preview editor */
+@media (min-width: 768px) {
+  .theme-layan.layan-logo-center .site-header .site-header__bar-inner {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
     align-items: center;
     gap: 1rem;
 
     .site-header__nav-toggle {
-      display: none;
+      order: 1;
+      justify-self: start;
     }
 
     .site-header__mainmenu {
@@ -151,18 +181,23 @@ html.dark .theme-layan {
     }
   }
 
-  .theme-layan.layan-logo-start .site-header--default .site-header__bar-inner {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+  .theme-layan.layan-logo-start .site-header .site-header__bar-inner {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto !important;
     align-items: center;
-    gap: 1.5rem;
-
-    .site-header__nav-toggle {
-      display: none;
-    }
+    gap: 1.25rem;
 
     .site-header__brand {
       order: 1;
+      justify-self: start;
+      .layan-brand-typo {
+        align-items: flex-start;
+        text-align: start;
+      }
+    }
+
+    .site-header__nav-toggle {
+      order: 2;
       justify-self: start;
     }
 
@@ -175,6 +210,12 @@ html.dark .theme-layan {
       order: 3;
       justify-self: end;
     }
+  }
+}
+
+@media (min-width: 1024px) {
+  .theme-layan .site-header--default .site-header__nav-toggle {
+    display: none !important;
   }
 }
 
@@ -258,6 +299,10 @@ html.dark .theme-layan {
   overflow: hidden;
   background-color: var(--layan-bg);
 
+  &--medium {
+    min-height: 52vh;
+  }
+
   &__media {
     position: absolute;
     inset: 0;
@@ -269,6 +314,24 @@ html.dark .theme-layan {
     transition: transform 7s cubic-bezier(0.2, 0, 0.2, 1);
   }
 
+  &__video {
+    z-index: 1;
+  }
+
+  &__yt {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120vw;
+    height: 67.5vw;
+    min-height: 120%;
+    min-width: 177.77vh;
+    transform: translate(-50%, -50%);
+    border: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
   &:hover &__media {
     transform: scale(1.06);
   }
@@ -276,12 +339,13 @@ html.dark .theme-layan {
   &__overlay {
     position: absolute;
     inset: 0;
+    z-index: 2;
     background: radial-gradient(circle at 75% 50%, rgba(12, 11, 10, 0.18) 0%, rgba(12, 11, 10, 0.78) 70%, rgba(12, 11, 10, 0.95) 100%);
   }
 
   &__content {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     max-width: 640px;
     padding: 5rem 0;
   }

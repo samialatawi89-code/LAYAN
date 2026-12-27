@@ -1,4 +1,5 @@
 import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { parseSlideVideo, youtubeEmbedUrl } from '../../lib/slideVideo';
 
 interface LinkValue {
   url?: string;
@@ -14,8 +15,12 @@ export interface LayanEditorialHeroData {
   cta_url?: LinkValue[] | string;
   secondary_label?: string;
   secondary_url?: LinkValue[] | string;
+  hero_height?: string | Array<{ value?: string }>;
   without_overlay?: boolean;
 }
+
+const DEFAULT_HERO_IMAGE =
+  'https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg';
 
 function resolveHref(raw?: LinkValue[] | string): string {
   if (!raw) return '/products';
@@ -23,31 +28,55 @@ function resolveHref(raw?: LinkValue[] | string): string {
   return raw[0]?.url || '/products';
 }
 
+function resolveHeight(raw?: string | Array<{ value?: string }>): 'full' | 'medium' {
+  const first = Array.isArray(raw) ? raw[0] : raw;
+  const val = typeof first === 'string' ? first : first?.value;
+  return val === 'medium' ? 'medium' : 'full';
+}
+
 export function LayanEditorialHero({ data }: { data: LayanEditorialHeroData }) {
   const primaryHref = resolveHref(data?.cta_url);
   const secondaryHref = resolveHref(data?.secondary_url);
+  const posterImage = data?.image || DEFAULT_HERO_IMAGE;
+  const parsedVideo = parseSlideVideo(data?.video_url);
+  const heightMode = resolveHeight(data?.hero_height);
 
   return (
-    <section className="s-block layan-hero-editorial">
-      {data?.video_url ? (
+    <section
+      className={`s-block layan-hero-editorial layan-hero-editorial--${heightMode}`}
+    >
+      {/* Fallback / poster image always renders first for fast LCP */}
+      <img
+        src={posterImage}
+        alt={data?.title || 'Layan Editorial'}
+        className="layan-hero-editorial__media"
+        loading="eager"
+      />
+
+      {/* Optional background video: direct MP4/WebM or YouTube embed */}
+      {parsedVideo?.kind === 'file' && (
         <video
-          className="layan-hero-editorial__media"
+          className="layan-hero-editorial__media layan-hero-editorial__video"
           autoPlay
           muted
           loop
           playsInline
-          poster={data.image}
+          poster={posterImage}
         >
-          <source src={data.video_url} type="video/mp4" />
+          <source src={parsedVideo.src} />
         </video>
-      ) : data?.image ? (
-        <img
-          src={data.image}
-          alt={data.title || 'Layan Editorial'}
-          className="layan-hero-editorial__media"
-          loading="eager"
+      )}
+
+      {parsedVideo?.kind === 'youtube' && (
+        <iframe
+          className="layan-hero-editorial__yt"
+          src={youtubeEmbedUrl(parsedVideo.id)}
+          title={data?.title || 'Layan Editorial Video'}
+          allow="autoplay; encrypted-media"
+          tabIndex={-1}
+          aria-hidden="true"
         />
-      ) : null}
+      )}
 
       {!data?.without_overlay && <div className="layan-hero-editorial__overlay" />}
 

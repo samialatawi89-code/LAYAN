@@ -235,8 +235,20 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
         announcement_bar_enabled?: boolean;
         announcement_bar_text?: string;
         announcement_bar_url?: string;
+        header_logo_style?: string | Array<{ value?: string }>;
+        header_logo_text?: string;
+        header_logo_tagline?: string;
       }
     | undefined;
+  const pickSetting = (raw: string | Array<{ value?: string }> | undefined, fallback: string) => {
+    const first = Array.isArray(raw) ? raw[0] : raw;
+    if (typeof first === 'string' && first) return first;
+    if (first && typeof first === 'object' && first.value) return first.value;
+    return fallback;
+  };
+  const logoStyle = pickSetting(tickerSettings?.header_logo_style, 'image');
+  const logoText = tickerSettings?.header_logo_text || store?.name || 'LAYAN';
+  const logoTagline = tickerSettings?.header_logo_tagline ?? 'HAUTE COUTURE';
   const showAnnouncement =
     tickerSettings?.announcement_bar_enabled !== false && Boolean(tickerSettings?.announcement_bar_text);
 
@@ -310,17 +322,28 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
             </div>
 
             <a className="site-header__brand" href={store?.url || '/'}>
-              <StoreLogo
-                alt=""
-                priority
-                // ~3x the largest box the CSS draws it in (160x48), so the CDN copy
-                // stays sharp on 2x/3x screens. A square logo at 140x48 came back 48x48.
-                width={480}
-                height={144}
-              />
-              {/* With no intro row, the home page's only `<h1>` is the store name here,
-                  as in the engine Header. */}
-              <BrandName className="sr-only">{store?.name || 'Store'}</BrandName>
+              {logoStyle === 'typography' ? (
+                <span className="layan-brand-typo">
+                  <BrandName className="layan-brand-typo__title">{logoText}</BrandName>
+                  {logoTagline && (
+                    <span className="layan-brand-typo__tagline">{logoTagline}</span>
+                  )}
+                </span>
+              ) : (
+                <>
+                  <StoreLogo
+                    alt=""
+                    priority
+                    // ~3x the largest box the CSS draws it in (160x48), so the CDN copy
+                    // stays sharp on 2x/3x screens. A square logo at 140x48 came back 48x48.
+                    width={480}
+                    height={144}
+                  />
+                  {/* With no intro row, the home page's only `<h1>` is the store name here,
+                      as in the engine Header. */}
+                  <BrandName className="sr-only">{store?.name || 'Store'}</BrandName>
+                </>
+              )}
             </a>
 
             {isDefaultLayout && (
