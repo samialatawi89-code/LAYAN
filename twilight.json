@@ -655,9 +655,9 @@
             "icon": "sicon-typography",
             "selected": [
                 {
-                    "label": "صورة الشعار (الافتراضي)",
-                    "value": "image",
-                    "key": "layan-logo-style-image"
+                    "label": "شعار نصي فاخر (Haute Couture)",
+                    "value": "typography",
+                    "key": "layan-logo-style-typography"
                 }
             ],
             "options": [

@@ -246,7 +246,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     if (first && typeof first === 'object' && first.value) return first.value;
     return fallback;
   };
-  const logoStyle = pickSetting(tickerSettings?.header_logo_style, 'image');
+  const logoStyle = pickSetting(tickerSettings?.header_logo_style, 'typography');
   const logoText = tickerSettings?.header_logo_text || store?.name || 'LAYAN';
   const logoTagline = tickerSettings?.header_logo_tagline ?? 'HAUTE COUTURE';
   const showAnnouncement =
