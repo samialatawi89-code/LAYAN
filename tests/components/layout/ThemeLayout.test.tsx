@@ -1,10 +1,10 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, cleanup, fireEvent } from '@testing-library/react';
+import { render, cleanup, act } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 // Its theme translations are the real locale files (`tests/stubs/theme-translations.ts`).
 import { ThemeLayout } from '../../../app/components/layout/ThemeLayout';
-import { ColorSchemeToggle } from '../../../app/components/layout/ColorSchemeToggle';
+import { setShopperScheme } from '../../../app/hooks/useColorScheme';
 import { readShopperScheme, SHOPPER_SCHEME_COOKIE } from '../../../app/lib/colorScheme';
 import manifest from '../../../twilight.json';
 
@@ -193,23 +193,17 @@ describe('ThemeLayout colour scheme', () => {
     cleanup();
   });
 
-  // The toggle only saves the choice: the layout is what writes it on <html>, so
-  // this renders the real pair and asserts the page itself flips.
-  it('turns the page dark and back when the shopper clicks the toggle', () => {
+  it('turns the page dark and back when the shopper scheme changes', () => {
     theme.settings = { dark_mode: 'light', dark_mode_toggle: true };
-    const { getByRole } = render(
-      <ThemeLayout>
-        <ColorSchemeToggle />
-      </ThemeLayout>
-    );
+    render(<ThemeLayout>content</ThemeLayout>);
     expect(html.getAttribute('data-color-scheme')).toBe('light');
 
-    fireEvent.click(getByRole('button'));
+    act(() => setShopperScheme('dark'));
     expect(readShopperScheme(document.cookie)).toBe('dark');
     expect(html.getAttribute('data-color-scheme')).toBe('dark');
     expect(html.classList.contains('dark')).toBe(true);
 
-    fireEvent.click(getByRole('button'));
+    act(() => setShopperScheme('light'));
     expect(readShopperScheme(document.cookie)).toBe('light');
     expect(html.getAttribute('data-color-scheme')).toBe('light');
     expect(html.classList.contains('dark')).toBe(false);

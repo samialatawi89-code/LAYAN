@@ -125,6 +125,8 @@ export function ProductCard(props: ProductCardProps) {
   return (
     <article
       className="layan-editorial-card s-product-card-entry"
+      data-testid="product-card"
+      data-layout={props.layout ?? 'vertical'}
       data-image-placeholder={isPlaceholder ? 'true' : undefined}
     >
       <div className={`layan-editorial-card__media${secondImg ? ' has-hover-img' : ''}`}>

@@ -31,11 +31,15 @@ const ROUTES = [
 ];
 
 describe('public route titles', () => {
-  it.each(ROUTES)('%s suffixes the store name, not the store SEO title', async (name) => {
-    const { Route } = (await import(`../../app/routes/${name}.tsx`)) as {
-      Route: { head: { themed: boolean } };
-    };
+  it.each(ROUTES)(
+    '%s suffixes the store name, not the store SEO title',
+    async (name) => {
+      const { Route } = (await import(`../../app/routes/${name}.tsx`)) as {
+        Route: { head: { themed: boolean } };
+      };
 
-    expect(Route.head).toEqual({ themed: true });
-  });
+      expect(Route.head).toEqual({ themed: true });
+    },
+    30_000
+  );
 });

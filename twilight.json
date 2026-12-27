@@ -2990,10 +2990,22 @@
             ],
             "values": [
                 {
-                    "id": "layan",
+                    "id": "layan-default",
                     "name": {
-                        "ar": "ليان كوتور",
-                        "en": "Layan Couture"
+                        "ar": "افتراضي",
+                        "en": "Default"
+                    },
+                    "colors": {
+                        "background": "#ffffff",
+                        "surface": "#ffffff",
+                        "text": "#231f1e"
+                    }
+                },
+                {
+                    "id": "layan-dark",
+                    "name": {
+                        "ar": "ليان كوتور الداكن",
+                        "en": "Layan Dark Couture"
                     },
                     "colors": {
                         "primary": "#d4af37",

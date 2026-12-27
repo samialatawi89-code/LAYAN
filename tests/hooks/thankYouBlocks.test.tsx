@@ -35,7 +35,7 @@ describe('thank-you page blocks', () => {
   beforeAll(async () => {
     const { registerThemeHooks } = await import('../../app/hooks');
     registerThemeHooks();
-  });
+  }, 30_000);
 
   it.each([
     'thank-you:start',

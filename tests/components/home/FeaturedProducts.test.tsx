@@ -20,9 +20,22 @@ vi.mock('../../../app/components/product', async () => ({
   )).ProductCard,
 }));
 
-// The real ProductCard reads the store's dash-for-zero-price option.
+// The real ProductCard reads store/theme settings, wishlist, and Link/CurrencySymbol.
 vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
-  useTwilight: () => ({ store: { settings: {} } }),
+  useTwilight: () => ({ store: { settings: {} }, theme: { settings: {} }, currency: { code: 'SAR' } }),
+}));
+
+vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
+  Link: ({ to, children, ...rest }: { to: string; children?: React.ReactNode }) => (
+    <a href={to} {...rest}>
+      {children}
+    </a>
+  ),
+  CurrencySymbol: ({ currency }: { currency?: string }) => <span>{currency ?? 'SAR'}</span>,
+}));
+
+vi.mock('@salla.sa/twilight-theme-engine/hooks/useWishlist', () => ({
+  useWishlist: () => ({ has: () => false, toggle: vi.fn() }),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
@@ -263,7 +276,7 @@ describe('FeaturedProducts', () => {
     const special = getAllByTestId('product-card').find(
       (el) => el.getAttribute('data-layout') === 'special'
     );
-    expect(special?.textContent).toBe('Hero');
+    expect(special?.querySelector('.layan-editorial-card__title')?.textContent).toBe('Hero');
     expect(container.querySelector('h2.s-block__title')?.textContent).toBe('Deal');
   });
 
@@ -293,7 +306,7 @@ describe('single-layout blocks', () => {
     const special = getAllByTestId('product-card').find(
       (el) => el.getAttribute('data-layout') === 'special'
     );
-    expect(special?.textContent).toBe('Hero');
+    expect(special?.querySelector('.layan-editorial-card__title')?.textContent).toBe('Hero');
     expect(container.querySelector('h2.s-block__title')?.textContent).toBe('Deal');
   });
 
@@ -342,7 +355,7 @@ describe('single-layout blocks', () => {
     expect([...columns].map((c) => c.querySelector('h2')?.textContent)).toEqual(['A', 'B']);
     expect(
       [...columns].map(
-        (c) => c.querySelector('[data-layout="special"]')?.textContent
+        (c) => c.querySelector('[data-layout="special"] .layan-editorial-card__title')?.textContent
       )
     ).toEqual(['Hero A', 'Hero B']);
     expect(columns[0].querySelectorAll('[data-layout="horizontal"]').length).toBeGreaterThan(0);
@@ -356,8 +369,12 @@ describe('single-layout blocks', () => {
     );
     const column = container.querySelector('.featured-products__column');
     expect(listMock).toHaveBeenCalledWith(expect.objectContaining({ source: 'latest', perPage: 4 }));
-    expect(column?.querySelector('[data-layout="special"]')?.textContent).toBe('Full P1');
-    expect(column?.querySelector('[data-layout="horizontal"]')?.textContent).toBe('Full P2');
+    expect(
+      column?.querySelector('[data-layout="special"] .layan-editorial-card__title')?.textContent
+    ).toBe('Full P1');
+    expect(
+      column?.querySelector('[data-layout="horizontal"] .layan-editorial-card__title')?.textContent
+    ).toBe('Full P2');
   });
 
   it('the tabs-only block loads ten products per tab', () => {
@@ -520,7 +537,8 @@ describe('loading with the real SallaProductsList', () => {
   // Twig picks random products in the database; the API has no random source.
   describe('a random_products tab', () => {
     const pool = Array.from({ length: 32 }, (_, i) => ({ id: i + 1, name: `P${i + 1}` }));
-    const names = (cards: HTMLElement[]) => cards.map((card) => card.textContent);
+    const names = (cards: HTMLElement[]) =>
+      cards.map((card) => card.querySelector('.layan-editorial-card__title')?.textContent);
 
     beforeEach(() => {
       listMock.mockResolvedValue({ items: pool, next: 'https://store.test/api/products?page=2' });
@@ -541,7 +559,7 @@ describe('loading with the real SallaProductsList', () => {
       expect(shown).toHaveLength(10);
       expect(new Set(shown).size).toBe(10);
       expect(shown.every((name) => pool.some((p) => p.name === name))).toBe(true);
-      expect(shown).not.toEqual(names(pool.slice(0, 10) as never));
+      expect(shown).not.toEqual(pool.slice(0, 10).map((p) => p.name));
 
       for (let pass = 0; pass < 3; pass++) await scrollPast();
       expect(listMock).toHaveBeenCalledTimes(1);
