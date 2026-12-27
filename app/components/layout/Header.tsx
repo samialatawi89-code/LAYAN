@@ -122,7 +122,10 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   ) : null;
 
   const desktopMenu = (
-    <nav className="layan-header__nav hidden lg:flex" aria-label={t('blocks.header.main_menu', 'Menu')}>
+    <nav
+      className="layan-header__nav site-header__mainmenu hidden lg:flex"
+      aria-label={t('blocks.header.main_menu', 'Menu')}
+    >
       <HeaderMainMenu />
     </nav>
   );
@@ -168,10 +171,15 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
         </button>
       )}
 
-      <SallaUserMenu avatarOnly showHeader relativeDropdown className="layan-header__icon-btn" />
+      <SallaUserMenu
+        avatarOnly
+        showHeader
+        relativeDropdown
+        className="header-action layan-header__icon-btn"
+      />
 
       <SallaCartSummary
-        className={`layan-header__icon-btn layan-header__cart${cartCount === 0 ? ' is-empty' : ''}`}
+        className={`header-action layan-header__icon-btn layan-header__cart${cartCount === 0 ? ' header-action--cart-empty is-empty' : ''}`}
       >
         <ShoppingBagIcon slot="icon" aria-hidden="true" />
       </SallaCartSummary>

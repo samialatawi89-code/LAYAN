@@ -473,9 +473,9 @@ html.dark .theme-layan {
   /* Transparent Overlay Mode on Home Page (overlaps hero image seamlessly!) */
   &.layan-site-header--transparent {
     .layan-header-bar {
-      position: fixed;
+      position: absolute;
       inset-inline: 0;
-      top: var(--app-safe-area-top, 0px);
+      top: 100%;
       z-index: 44;
       background: linear-gradient(180deg, rgba(12, 11, 10, 0.42) 0%, rgba(12, 11, 10, 0.14) 65%, transparent 100%);
       border-bottom: none;
@@ -484,11 +484,8 @@ html.dark .theme-layan {
       box-shadow: none;
     }
 
-    &.has-ticker .layan-header-bar:not(.is-scrolled) {
-      top: calc(var(--app-safe-area-top, 0px) + 34px);
-    }
-
     .layan-header-bar.is-scrolled {
+      position: fixed;
       top: var(--app-safe-area-top, 0px);
       background: rgba(12, 11, 10, 0.94);
       backdrop-filter: blur(24px);
@@ -573,6 +570,24 @@ html.dark .theme-layan {
   width: 100%;
   min-width: 0;
 
+  .site-header__oneline-menu {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Hide the HeaderMainMenu width-measurement probe ("المزيد") so it never shows as row 2 */
+  .site-header__more-probe {
+    position: absolute !important;
+    inset-block-start: 0 !important;
+    inset-inline-start: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+
   .main-menu {
     display: flex !important;
     align-items: center !important;
@@ -585,6 +600,7 @@ html.dark .theme-layan {
   }
 
   .s-menu-root-level {
+    position: relative;
     flex-shrink: 0;
     display: inline-flex !important;
     align-items: center;
@@ -597,7 +613,7 @@ html.dark .theme-layan {
     letter-spacing: 0.03em;
     white-space: nowrap;
     position: relative;
-    padding: 6px 2px !important;
+    padding: 8px 2px !important;
     text-decoration: none;
     transition: color 0.3s var(--layan-ease);
 
@@ -618,6 +634,66 @@ html.dark .theme-layan {
         width: 100%;
       }
     }
+  }
+
+  /* Dark Luxury Dropdown Submenus */
+  .s-menu-sub-menu {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    z-index: 60;
+    min-width: 13.5rem;
+    padding: 8px;
+    background: var(--layan-surface);
+    border: 1px solid var(--layan-border-accent);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease, background-color 0.2s ease;
+
+      &:hover {
+        color: var(--layan-accent);
+        background-color: rgba(212, 175, 55, 0.08);
+      }
+    }
+
+    .s-menu-sub-menu {
+      top: 0;
+      inset-inline-start: 100%;
+    }
+  }
+
+  .s-menu-has-children:hover > .s-menu-sub-menu,
+  .s-menu-has-children:focus-within > .s-menu-sub-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .main-menu.is-dismissed .s-menu-sub-menu {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 
   /* Style "Offers / تخفيضات" in luxury gold instead of harsh red */
