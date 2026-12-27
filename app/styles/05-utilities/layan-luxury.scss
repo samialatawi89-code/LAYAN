@@ -422,19 +422,80 @@ html.dark .theme-layan {
   }
 }
 
-/* Optional Transparent Overlay Header on Home Page */
-.theme-layan.layan-header-transparent .site-header--home {
-  position: relative;
-  z-index: 30;
+/* Slim Single-Row Header Bar (exact demo.html proportions) */
+.theme-layan {
+  .site-header__bar-outer {
+    min-height: 66px !important;
+  }
 
-  .site-header__bar:not(.is-scrolled) {
-    position: absolute;
-    inset-inline: 0;
-    background: linear-gradient(180deg, rgba(12, 11, 10, 0.88) 0%, rgba(12, 11, 10, 0.4) 60%, transparent 100%);
-    border-bottom-color: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: none;
+  .site-header__bar-inner {
+    min-height: 66px !important;
+    padding-block: 6px;
+  }
+
+  .site-header__bar.is-scrolled .site-header__bar-inner {
+    min-height: 60px !important;
+  }
+
+  .site-header--default .site-header__mainmenu .main-menu {
+    flex-wrap: nowrap !important;
+    white-space: nowrap;
+  }
+}
+
+/* True Transparent Overlay Header on Home Page (overlaps hero image like demo.html) */
+.theme-layan.layan-header-transparent {
+  .site-header--home {
+    .layan-announcement-bar {
+      position: relative;
+      z-index: 45;
+      height: 34px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .site-header__bar-outer {
+      min-height: 0 !important;
+      height: 0 !important;
+      overflow: visible;
+    }
+
+    .site-header__bar {
+      position: fixed !important;
+      inset-inline: 0;
+      top: var(--app-safe-area-top, 0px);
+      z-index: 42;
+      background: linear-gradient(180deg, rgba(12, 11, 10, 0.86) 0%, rgba(12, 11, 10, 0.36) 62%, transparent 100%) !important;
+      border-bottom: 1px solid transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      transition: background 0.38s ease, backdrop-filter 0.38s ease, border-color 0.38s ease, top 0.35s var(--layan-ease), box-shadow 0.38s ease;
+    }
+
+    &.site-header--has-ticker .site-header__bar:not(.is-scrolled) {
+      top: calc(var(--app-safe-area-top, 0px) + 34px);
+    }
+
+    .site-header__bar.is-scrolled {
+      top: var(--app-safe-area-top, 0px) !important;
+      background: rgba(12, 11, 10, 0.94) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+    }
+  }
+
+  /* Ensure the first home block/hero sits flush under the transparent header */
+  #main-content > .s-block:first-child,
+  #main-content > div > .s-block:first-child,
+  #main-content .s-block--enhanced-slider:first-child,
+  #main-content .layan-hero-editorial:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
   }
 }
 

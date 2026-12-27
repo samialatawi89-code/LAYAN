@@ -238,6 +238,8 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
         header_logo_style?: string | Array<{ value?: string }>;
         header_logo_text?: string;
         header_logo_tagline?: string;
+        header_transparent_hero?: boolean;
+        header_show_topnav?: boolean;
       }
     | undefined;
   const pickSetting = (raw: string | Array<{ value?: string }> | undefined, fallback: string) => {
@@ -249,14 +251,32 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   const logoStyle = pickSetting(tickerSettings?.header_logo_style, 'typography');
   const logoText = tickerSettings?.header_logo_text || store?.name || 'LAYAN';
   const logoTagline = tickerSettings?.header_logo_tagline ?? 'HAUTE COUTURE';
+  const showTopnav = tickerSettings?.header_show_topnav === true;
+  const isTransparentHero = tickerSettings?.header_transparent_hero !== false && isHomePage;
   const showAnnouncement =
     tickerSettings?.announcement_bar_enabled !== false && Boolean(tickerSettings?.announcement_bar_text);
+
+  const [transparentScrolled, setTransparentScrolled] = useState(false);
+  useEffect(() => {
+    if (!isTransparentHero) {
+      setTransparentScrolled(false);
+      return;
+    }
+    const onScroll = () => setTransparentScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isTransparentHero]);
+
+  const effectiveScrolled = isTransparentHero ? transparentScrolled : scrolled;
 
   return (
     <header
       className={`site-header site-header--${isDefaultLayout ? 'default' : 'lite'}${
         isProductPage ? ' site-header--product' : ''
-      }${isHomePage ? ' site-header--home' : ''}`}
+      }${isHomePage ? ' site-header--home' : ''}${
+        showAnnouncement ? ' site-header--has-ticker' : ''
+      }`}
       suppressHydrationWarning
     >
       {/* The status bar's height inside the Salla app; nothing in a browser (header.scss). */}
@@ -284,7 +304,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
         <salla-bullet-delivery-tag data-testid="store-header-bullet-delivery-mobile" />
       </div>
       {isDefaultLayout ? (
-        <HeaderTopnav />
+        showTopnav ? <HeaderTopnav /> : null
       ) : (
         <div className="site-header__bullet site-header__bullet--desktop hidden lg:block">
           <div className="container">
@@ -298,7 +318,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       )}
 
       <div className="site-header__bar-outer">
-        <div className={`site-header__bar${scrolled ? ' is-scrolled' : ''}`}>
+        <div className={`site-header__bar${effectiveScrolled ? ' is-scrolled' : ''}`}>
           <div className="container site-header__bar-inner">
             {/* The cell stays when the button goes, so the logo keeps its place. */}
             <div className="site-header__nav-toggle">

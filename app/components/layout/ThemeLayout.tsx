@@ -204,9 +204,8 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
   const layanLogoPos = pickVal(layanSettings?.header_logo_position, 'center');
   const layanMobileCols = pickVal(layanSettings?.mobile_products_columns, '2');
   const layanLogoHeight = Number(layanSettings?.header_logo_height) || 44;
-  const layanTransparent = layanSettings?.header_transparent_hero
-    ? ' layan-header-transparent'
-    : '';
+  const layanTransparent =
+    layanSettings?.header_transparent_hero !== false ? ' layan-header-transparent' : '';
 
   return (
     <>

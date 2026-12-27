@@ -702,8 +702,19 @@
             "type": "boolean",
             "format": "switch",
             "icon": "sicon-toggle-off",
-            "label": "هيدر شفاف فوق البانر الرئيسي في الصفحة الرئيسية",
-            "description": "يتحول الهيدر تلقائياً لخلفية داكنة زجاجية عند التمرير لأسفل",
+            "label": "هيدر شفاف متداخل مع البانر الرئيسي في الصفحة الرئيسية",
+            "description": "يتداخل الهيدر بشفافية فوق صورة البنر ويتحول لخلفية داكنة زجاجية عند التمرير لأسفل",
+            "value": true,
+            "selected": true,
+            "required": false
+        },
+        {
+            "id": "header_show_topnav",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-toggle-off",
+            "label": "إظهار الشريط العلوي الإضافي فوق الهيدر",
+            "description": "يُفضّل إيقافه للحفاظ على هيدر نحيف وأنيق بأسلوب الهوت كوتور",
             "value": false,
             "selected": false,
             "required": false
