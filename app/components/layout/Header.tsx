@@ -230,6 +230,15 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   }, [isDefaultLayout, stickyEnabled, safeTop]);
 
   const searchLabel = t('blocks.header.search', 'Search');
+  const tickerSettings = theme?.settings as
+    | {
+        announcement_bar_enabled?: boolean;
+        announcement_bar_text?: string;
+        announcement_bar_url?: string;
+      }
+    | undefined;
+  const showAnnouncement =
+    tickerSettings?.announcement_bar_enabled !== false && Boolean(tickerSettings?.announcement_bar_text);
 
   return (
     <header
@@ -241,6 +250,16 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       {/* The status bar's height inside the Salla app; nothing in a browser (header.scss). */}
       <div className="site-header__safe-area" aria-hidden="true" />
       <HookSlot name="header:start" />
+
+      {showAnnouncement && (
+        <div className="layan-announcement-bar">
+          {tickerSettings?.announcement_bar_url ? (
+            <a href={tickerSettings.announcement_bar_url}>{tickerSettings.announcement_bar_text}</a>
+          ) : (
+            <span>{tickerSettings?.announcement_bar_text}</span>
+          )}
+        </div>
+      )}
 
       <div className="site-header__ad">
         <PageAdvertisements />

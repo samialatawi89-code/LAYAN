@@ -1,0 +1,584 @@
+/* ==========================================================================
+   Layan Dark Haute Couture — Theme Styles & Luxury Components
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --layan-bg: #0c0b0a;
+  --layan-bg-deep: #070706;
+  --layan-surface: #141312;
+  --layan-surface-elevated: #1c1a18;
+  --layan-border: rgba(255, 255, 255, 0.12);
+  --layan-border-accent: rgba(212, 175, 55, 0.34);
+  --layan-accent: #d4af37;
+  --layan-accent-dark: #aa8420;
+  --layan-accent-light: #f3e5ab;
+  --layan-text: #ffffff;
+  --layan-text-muted: #8d8780;
+  --layan-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --layan-font-sans: 'Readex Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --layan-logo-height: 44px;
+}
+
+.layan-preset-emerald-gold {
+  --layan-bg: #08120e;
+  --layan-bg-deep: #040a08;
+  --layan-surface: #0f1f18;
+  --layan-surface-elevated: #162b22;
+  --layan-border-accent: rgba(212, 175, 55, 0.38);
+  --layan-accent: #d4af37;
+  --layan-accent-dark: #a9861d;
+  --layan-accent-light: #f3e5ab;
+  --layan-text-muted: #93a39b;
+}
+
+.layan-preset-charcoal-rose {
+  --layan-bg: #110f10;
+  --layan-bg-deep: #0a0909;
+  --layan-surface: #1b1719;
+  --layan-surface-elevated: #241e21;
+  --layan-border-accent: rgba(214, 152, 160, 0.38);
+  --layan-accent: #d698a0;
+  --layan-accent-dark: #b3737d;
+  --layan-accent-light: #f5d8dc;
+  --layan-text-muted: #9c8f92;
+}
+
+/* Dark Haute Couture Surface Tokens when dark scheme is active */
+html[data-color-scheme='dark'] .theme-layan,
+html.dark .theme-layan {
+  background-color: var(--layan-bg);
+  color: var(--layan-text);
+  font-family: var(--layan-font-sans);
+
+  .site-header__bar {
+    background-color: rgba(12, 11, 10, 0.94);
+    border-bottom: 1px solid var(--layan-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    &.is-scrolled {
+      border-bottom-color: var(--layan-border-accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  .store-footer {
+    background-color: var(--layan-bg-deep);
+    border-top: 1px solid var(--layan-border-accent);
+
+    .store-footer__inner {
+      background-color: var(--layan-bg-deep);
+      border-bottom-color: var(--layan-border);
+    }
+
+    h3 {
+      color: var(--layan-accent);
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .s-product-card-entry {
+    background-color: var(--layan-surface);
+    border: 1px solid var(--layan-border);
+    border-radius: 12px;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: var(--layan-border-accent);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .s-product-card-price,
+    .s-product-card-sale-price h4 {
+      color: var(--layan-accent);
+    }
+  }
+}
+
+/* Luxury Announcement Ticker */
+.layan-announcement-bar {
+  background-color: var(--layan-bg-deep);
+  border-bottom: 1px solid var(--layan-border-accent);
+  color: var(--layan-accent);
+  padding: 9px 16px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  text-align: center;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    &:hover {
+      color: var(--layan-accent-light);
+    }
+  }
+}
+
+/* Configurable Logo Size & Flexible Logo Position (Center vs Right/Start) */
+.theme-layan .site-header__brand img {
+  max-height: var(--layan-logo-height, 44px);
+  width: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .theme-layan.layan-logo-center .site-header--default .site-header__bar-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+
+    .site-header__nav-toggle {
+      display: none;
+    }
+
+    .site-header__mainmenu {
+      order: 1;
+      justify-self: start;
+    }
+
+    .site-header__brand {
+      order: 2;
+      justify-self: center;
+    }
+
+    .site-header__actions {
+      order: 3;
+      justify-self: end;
+    }
+  }
+
+  .theme-layan.layan-logo-start .site-header--default .site-header__bar-inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+
+    .site-header__nav-toggle {
+      display: none;
+    }
+
+    .site-header__brand {
+      order: 1;
+      justify-self: start;
+    }
+
+    .site-header__mainmenu {
+      order: 2;
+      justify-self: center;
+    }
+
+    .site-header__actions {
+      order: 3;
+      justify-self: end;
+    }
+  }
+}
+
+/* Optional Transparent Overlay Header on Home Page */
+.theme-layan.layan-header-transparent .site-header--home {
+  position: relative;
+  z-index: 30;
+
+  .site-header__bar:not(.is-scrolled) {
+    position: absolute;
+    inset-inline: 0;
+    background: linear-gradient(180deg, rgba(12, 11, 10, 0.85) 0%, rgba(12, 11, 10, 0.35) 65%, transparent 100%);
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+/* Mobile 1-Column Editorial Grid Option */
+.theme-layan.layan-mobile-cols-1 {
+  @media (max-width: 639px) {
+    .s-products-list-wrapper,
+    .products-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+}
+
+/* Shared Gold & Outline Luxury Buttons */
+.layan-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--layan-accent) 0%, var(--layan-accent-dark) 100%);
+  color: #0c0b0a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+
+  &:hover {
+    background: #ffffff;
+    color: #0c0b0a;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(212, 175, 55, 0.28);
+  }
+}
+
+.layan-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+
+  &:hover {
+    border-color: var(--layan-accent);
+    color: var(--layan-accent-light);
+    background-color: rgba(212, 175, 55, 0.08);
+  }
+}
+
+/* 1. Editorial Hero Block */
+.layan-hero-editorial {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--layan-bg);
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    transform: scale(1.02);
+    transition: transform 7s cubic-bezier(0.2, 0, 0.2, 1);
+  }
+
+  &:hover &__media {
+    transform: scale(1.06);
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 75% 50%, rgba(12, 11, 10, 0.18) 0%, rgba(12, 11, 10, 0.78) 70%, rgba(12, 11, 10, 0.95) 100%);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+    padding: 5rem 0;
+  }
+
+  &__badge {
+    display: inline-block;
+    color: var(--layan-accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  &__title {
+    font-size: clamp(2rem, 4.5vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.18;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+
+  &__subtitle {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 26px;
+    max-width: 540px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
+
+/* 2. Brand Statements Block (01 - 04) */
+.layan-statements {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.layan-statement-card {
+  background: var(--layan-surface);
+  border: 1px solid var(--layan-border);
+  border-radius: 12px;
+  padding: 26px 22px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--layan-border-accent);
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  &__num {
+    font-family: var(--layan-font-serif);
+    font-size: 1.45rem;
+    color: var(--layan-accent);
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  &__icon {
+    font-size: 1.3rem;
+    color: var(--layan-accent-light);
+    opacity: 0.85;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  &__desc {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--layan-text-muted);
+  }
+}
+
+/* 3. Split Runway Spotlight Banner */
+.layan-spotlight {
+  &__card {
+    background: var(--layan-surface);
+    border: 1px solid var(--layan-border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+
+    &--reverse .layan-spotlight__media {
+      order: -1;
+    }
+  }
+
+  &__text {
+    padding: clamp(28px, 5vw, 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  &__badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--layan-accent);
+    font-weight: 600;
+  }
+
+  &__title {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  &__desc {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 8px;
+  }
+
+  &__media {
+    min-height: 360px;
+    overflow: hidden;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+    &:hover {
+      transform: scale(1.04);
+    }
+  }
+}
+
+/* 4. Limited Drop Countdown */
+.layan-countdown {
+  &__box {
+    background: linear-gradient(135deg, var(--layan-surface) 0%, var(--layan-surface-elevated) 100%);
+    border: 1px solid var(--layan-border-accent);
+    border-radius: 16px;
+    padding: clamp(24px, 4vw, 48px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  &__info {
+    max-width: 440px;
+  }
+
+  &__title {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 600;
+    color: #ffffff;
+    margin: 8px 0;
+  }
+
+  &__desc {
+    font-size: 0.9rem;
+    color: var(--layan-text-muted);
+    line-height: 1.7;
+  }
+
+  &__timer {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__unit {
+    min-width: 72px;
+    padding: 14px 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--layan-border);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--layan-accent);
+    line-height: 1;
+  }
+
+  &__label {
+    font-size: 0.72rem;
+    color: var(--layan-text-muted);
+  }
+}
+
+/* Size Guide Button & Modal */
+.layan-size-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background-color: var(--layan-surface);
+  border: 1px solid var(--layan-border-accent);
+  color: var(--layan-accent-light);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+
+  &:hover {
+    border-color: var(--layan-accent);
+    background-color: rgba(212, 175, 55, 0.14);
+    color: #ffffff;
+  }
+}
+
+/* Floating VIP Stylist WhatsApp Button */
+.layan-vip-float {
+  position: fixed;
+  bottom: 24px;
+  inset-inline-end: 24px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 14px;
+  border-radius: 9999px;
+  background: rgba(18, 17, 16, 0.94);
+  border: 1px solid var(--layan-border-accent);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--layan-accent);
+    color: var(--layan-accent-light);
+  }
+
+  &__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    background: #25d366;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    bottom: 84px;
+    inset-inline-end: 16px;
+    padding: 8px 14px 8px 10px;
+    font-size: 0.78rem;
+  }
+}

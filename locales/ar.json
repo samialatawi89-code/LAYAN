@@ -102,5 +102,12 @@
   "blocks.order_options.subtitle": "اختر من الخيارات المتاحة.",
   "blocks.order_options.continue": "متابعة",
   "blocks.order_options.total": "الإجمالي",
-  "blocks.order_options.required_message": "يرجى تعبئة الحقول المطلوبة"
+  "blocks.order_options.required_message": "يرجى تعبئة الحقول المطلوبة",
+  "pages.products.size_guide": "دليل المقاسات",
+  "common.vip_stylist_label": "مستشارة الأناقة VIP",
+  "common.vip_stylist_default_msg": "مرحباً، أحتاج مساعدة في اختيار الإطلالة المناسبة من المتجر",
+  "common.countdown.days": "يوم",
+  "common.countdown.hours": "ساعة",
+  "common.countdown.minutes": "دقيقة",
+  "common.countdown.seconds": "ثانية"
 }

@@ -1,11 +1,11 @@
 {
     "type": "react",
     "name": {
-        "ar": "رائد",
-        "en": "Raed"
+        "ar": "ليان",
+        "en": "Layan Theme"
     },
-    "repository": "https://github.com/SallaApp/theme-raed-react",
-    "author_email": "support@salla.sa",
+    "repository": "https://github.com/samialatawi89-code/LAYAN",
+    "author_email": "samialatawi89@users.noreply.github.com",
     "features": [
         "mega-menu",
         "fonts",
@@ -50,9 +50,9 @@
             "required": true,
             "selected": [
                 {
-                    "label": "فاتح",
-                    "value": "light",
-                    "key": "dark-mode-light"
+                    "label": "داكن",
+                    "value": "dark",
+                    "key": "dark-mode-dark"
                 }
             ],
             "options": [
@@ -558,9 +558,590 @@
             "required": false,
             "value": false,
             "selected": false
+        },
+        {
+            "type": "static",
+            "id": "static-line-layan",
+            "format": "line"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "static-label-layan",
+            "value": "<div class='rounded-lg' style='background-color: #0c0b0a; border: 1px solid #d4af37; display: flex; justify-content: center; align-items: center; padding: 15px; margin-bottom: 20px !important;'><h6 style='color: #d4af37; font-size: 15px; font-weight: bold;'>إعدادات ثيم ليان الفاخر (Layan Haute Couture)</h6></div>",
+            "variant": "h6"
+        },
+        {
+            "id": "layan_color_preset",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "حزمة الألوان الفاخرة",
+            "description": "اختر لوحة الألوان الداكنة المناسبة لهوية متجرك",
+            "icon": "sicon-palette",
+            "selected": [
+                {
+                    "label": "الأسود الملكي والذهبي (الافتراضي)",
+                    "value": "dark-gold",
+                    "key": "layan-preset-dark-gold"
+                }
+            ],
+            "options": [
+                {
+                    "label": "الأسود الملكي والذهبي (الافتراضي)",
+                    "value": "dark-gold",
+                    "key": "layan-preset-dark-gold"
+                },
+                {
+                    "label": "الزمردي الداكن والذهبي",
+                    "value": "emerald-gold",
+                    "key": "layan-preset-emerald-gold"
+                },
+                {
+                    "label": "الفحمي والوردي الذهبي (Rose Gold)",
+                    "value": "charcoal-rose",
+                    "key": "layan-preset-charcoal-rose"
+                }
+            ],
+            "source": "Manual",
+            "required": false
+        },
+        {
+            "id": "header_logo_position",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "مكان الشعار في الهيدر",
+            "description": "يمكنك عرض الشعار في المنتصف (طابع الكوتور) أو على اليمين (بداية الهيدر)",
+            "icon": "sicon-layout-grid-rearrange",
+            "selected": [
+                {
+                    "label": "المنتصف (الافتراضي)",
+                    "value": "center",
+                    "key": "layan-logo-center"
+                }
+            ],
+            "options": [
+                {
+                    "label": "المنتصف (الافتراضي)",
+                    "value": "center",
+                    "key": "layan-logo-center"
+                },
+                {
+                    "label": "اليمين (بداية الهيدر)",
+                    "value": "start",
+                    "key": "layan-logo-start"
+                }
+            ],
+            "source": "Manual",
+            "required": false
+        },
+        {
+            "id": "header_logo_height",
+            "type": "number",
+            "format": "integer",
+            "label": "ارتفاع الشعار بالبكسل (px)",
+            "description": "القيمة الافتراضية 44 بكسل (يفضل بين 32 و 72)",
+            "icon": "sicon-pencil-ruler",
+            "value": 44,
+            "minimum": 28,
+            "maximum": 90,
+            "required": false
+        },
+        {
+            "id": "header_transparent_hero",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-toggle-off",
+            "label": "هيدر شفاف فوق البانر الرئيسي في الصفحة الرئيسية",
+            "description": "يتحول الهيدر تلقائياً لخلفية داكنة زجاجية عند التمرير لأسفل",
+            "value": false,
+            "selected": false,
+            "required": false
+        },
+        {
+            "id": "announcement_bar_enabled",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-toggle-off",
+            "label": "تفعيل شريط الإعلانات الذهبي أعلى المتجر",
+            "value": true,
+            "selected": true,
+            "required": false
+        },
+        {
+            "id": "announcement_bar_text",
+            "type": "string",
+            "format": "text",
+            "multilanguage": true,
+            "icon": "sicon-format-text-alt",
+            "label": "نص شريط الإعلانات العلوي",
+            "placeholder": "مثال: شحن خاص ومجاني للطلبات فوق 500 ر.س",
+            "value": "LAYAN HAUTE COUTURE • شحن خاص لجميع أنحاء المملكة",
+            "required": false
+        },
+        {
+            "id": "announcement_bar_url",
+            "type": "string",
+            "format": "text",
+            "icon": "sicon-link",
+            "label": "رابط شريط الإعلانات (اختياري)",
+            "placeholder": "https://...",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "mobile_products_columns",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "عدد أعمدة المنتجات في الجوال",
+            "icon": "sicon-smartphone",
+            "selected": [
+                {
+                    "label": "منتجين في الصف (مدمج)",
+                    "value": "2",
+                    "key": "layan-mcols-2"
+                }
+            ],
+            "options": [
+                {
+                    "label": "منتجين في الصف (مدمج)",
+                    "value": "2",
+                    "key": "layan-mcols-2"
+                },
+                {
+                    "label": "منتج واحد كبير (Editorial)",
+                    "value": "1",
+                    "key": "layan-mcols-1"
+                }
+            ],
+            "source": "Manual",
+            "required": false
+        },
+        {
+            "id": "size_guide_enabled",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-ruler",
+            "label": "تفعيل زر دليل المقاسات في صفحة المنتج",
+            "value": false,
+            "selected": false,
+            "required": false
+        },
+        {
+            "id": "size_guide_label",
+            "type": "string",
+            "format": "text",
+            "multilanguage": true,
+            "icon": "sicon-format-text-alt",
+            "label": "عنوان زر دليل المقاسات",
+            "value": "دليل المقاسات",
+            "required": false
+        },
+        {
+            "id": "size_guide_image",
+            "type": "string",
+            "format": "image",
+            "icon": "sicon-image",
+            "label": "صورة جدول المقاسات",
+            "description": "ارفع صورة واضحة لجدول المقاسات لعرضها في نافذة منبثقة",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "vip_stylist_enabled",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-whatsapp",
+            "label": "تفعيل زر مستشارة الأناقة العائم (واتساب VIP)",
+            "description": "يرسل رابط الصفحة تلقائياً عند الضغط للتواصل الفوري",
+            "value": false,
+            "selected": false,
+            "required": false
+        },
+        {
+            "id": "vip_stylist_phone",
+            "type": "string",
+            "format": "text",
+            "icon": "sicon-phone",
+            "label": "رقم الواتساب بصيغة دولية (بدون +)",
+            "placeholder": "9665XXXXXXXX",
+            "value": null,
+            "required": false
+        },
+        {
+            "id": "vip_stylist_label",
+            "type": "string",
+            "format": "text",
+            "multilanguage": true,
+            "icon": "sicon-format-text-alt",
+            "label": "نص زر مستشارة الأناقة",
+            "value": "مستشارة الأناقة VIP",
+            "required": false
         }
     ],
     "components": [
+        {
+            "key": "layan-editorial-hero-01",
+            "title": {
+                "en": "Layan Editorial Hero (Image / Video)",
+                "ar": "هيرو ليان السينمائي (صورة أو فيديو)"
+            },
+            "icon": "sicon-image-carousel",
+            "path": "home.layan-editorial-hero",
+            "is_default": true,
+            "fields": [
+                {
+                    "type": "string",
+                    "icon": "sicon-image",
+                    "id": "image",
+                    "label": "صورة الخلفية (أو غلاف الفيديو)",
+                    "format": "image",
+                    "required": true,
+                    "value": null
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-video-camera",
+                    "id": "video_url",
+                    "label": "رابط فيديو خلفي MP4 (اختياري)",
+                    "format": "text",
+                    "placeholder": "https://.../runway.mp4",
+                    "required": false,
+                    "value": null
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-award-ribbon",
+                    "id": "badge",
+                    "label": "شارة الموسم",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "THE WINTER COUTURE 2026",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "title",
+                    "label": "العنوان الرئيسي",
+                    "multilanguage": true,
+                    "format": "textarea",
+                    "value": "سحر الحضور وفخامة التفاصيل",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-typography",
+                    "id": "subtitle",
+                    "label": "الوصف التحريري",
+                    "multilanguage": true,
+                    "format": "textarea",
+                    "value": "تصاميم كوتور صُنعت بإتقان لتعكس هيبة وأناقة المرأة العصرية.",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "cta_label",
+                    "label": "نص الزر الذهبي الرئيسي",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "استكشاف المجموعة",
+                    "required": false
+                },
+                {
+                    "type": "items",
+                    "icon": "sicon-link",
+                    "id": "cta_url",
+                    "label": "رابط الزر الرئيسي",
+                    "format": "variable-list",
+                    "searchable": true,
+                    "source": "custom",
+                    "sources": [
+                        { "label": "تصنيف", "key": "categories", "value": "categories" },
+                        { "label": "التخفيضات", "key": "offers_link", "value": "offers_link" },
+                        { "label": "منتج", "key": "products", "value": "products" },
+                        { "label": "رابط خارجي", "key": "custom", "value": "custom" }
+                    ],
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "secondary_label",
+                    "label": "نص الزر الثانوي (اختياري)",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": null,
+                    "required": false
+                },
+                {
+                    "type": "items",
+                    "icon": "sicon-link",
+                    "id": "secondary_url",
+                    "label": "رابط الزر الثانوي",
+                    "format": "variable-list",
+                    "searchable": true,
+                    "source": "custom",
+                    "sources": [
+                        { "label": "صفحة تعريفية", "key": "pages", "value": "pages" },
+                        { "label": "تصنيف", "key": "categories", "value": "categories" },
+                        { "label": "رابط خارجي", "key": "custom", "value": "custom" }
+                    ],
+                    "required": false
+                },
+                {
+                    "type": "boolean",
+                    "icon": "sicon-toggle-off",
+                    "id": "without_overlay",
+                    "label": "إزالة طبقة التعتيم الداكنة",
+                    "format": "switch",
+                    "value": false,
+                    "selected": false,
+                    "required": false
+                }
+            ]
+        },
+        {
+            "key": "layan-brand-statements-02",
+            "title": {
+                "en": "Layan Brand Statements (01-04)",
+                "ar": "مزايا العلامة المرقّمة (01-04)"
+            },
+            "icon": "sicon-award-ribbon",
+            "path": "home.layan-brand-statements",
+            "fields": [
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "title",
+                    "label": "عنوان القسم (اختياري)",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": null,
+                    "required": false
+                },
+                {
+                    "id": "items",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": "بطاقات المزايا",
+                    "item_label": "ميزة",
+                    "minLength": 1,
+                    "maxLength": 4,
+                    "required": true,
+                    "value": [
+                        {
+                            "items.icon": "sicon-star2",
+                            "items.title": "أقمشة نادرة وخاصة",
+                            "items.description": "حرير وتطريزات مستوردة من أعرق بيوت الموضة."
+                        },
+                        {
+                            "items.icon": "sicon-scissors",
+                            "items.title": "خياطة كوتور يدوية",
+                            "items.description": "كل قطعة تخضع لعشرات الساعات من الشك اليدوي والقص الدقيق."
+                        },
+                        {
+                            "items.icon": "sicon-gift",
+                            "items.title": "تغليف وتوصيل ملكي",
+                            "items.description": "تغليف فاخر وتجربة فتح صندوق استثنائية."
+                        },
+                        {
+                            "items.icon": "sicon-shield-check",
+                            "items.title": "دفع آمن وتقسيط ميسّر",
+                            "items.description": "دعم كامل لمدى وآبل باي وتمارا وتابي."
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "type": "string",
+                            "id": "items.icon",
+                            "label": "الأيقونة",
+                            "format": "icon",
+                            "value": "sicon-star2",
+                            "required": false
+                        },
+                        {
+                            "type": "string",
+                            "id": "items.title",
+                            "label": "العنوان",
+                            "multilanguage": true,
+                            "format": "text",
+                            "required": true
+                        },
+                        {
+                            "type": "string",
+                            "id": "items.description",
+                            "label": "الوصف",
+                            "multilanguage": true,
+                            "format": "textarea",
+                            "required": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "layan-spotlight-banner-03",
+            "title": {
+                "en": "Layan Split Runway Spotlight",
+                "ar": "بانر عرض منقسم فاخر (Spotlight)"
+            },
+            "icon": "sicon-image",
+            "path": "home.layan-spotlight-banner",
+            "fields": [
+                {
+                    "type": "string",
+                    "icon": "sicon-image",
+                    "id": "image",
+                    "label": "صورة العرض",
+                    "format": "image",
+                    "required": true,
+                    "value": null
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-award-ribbon",
+                    "id": "badge",
+                    "label": "شارة صغيرة",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "EXCLUSIVE EDIT",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "title",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "إصدار الكوتور الحصري",
+                    "required": true
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-typography",
+                    "id": "description",
+                    "label": "الوصف",
+                    "multilanguage": true,
+                    "format": "textarea",
+                    "value": "اكتشفي أحدث التصاميم المصنوعة بكميات محدودة لإطلالة لا تُنسى.",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "cta_label",
+                    "label": "نص الزر",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "تسوّقي الآن",
+                    "required": false
+                },
+                {
+                    "type": "items",
+                    "icon": "sicon-link",
+                    "id": "cta_url",
+                    "label": "رابط الزر",
+                    "format": "variable-list",
+                    "searchable": true,
+                    "source": "custom",
+                    "sources": [
+                        { "label": "تصنيف", "key": "categories", "value": "categories" },
+                        { "label": "منتج", "key": "products", "value": "products" },
+                        { "label": "التخفيضات", "key": "offers_link", "value": "offers_link" },
+                        { "label": "رابط خارجي", "key": "custom", "value": "custom" }
+                    ],
+                    "required": false
+                },
+                {
+                    "type": "boolean",
+                    "icon": "sicon-toggle-off",
+                    "id": "reverse_layout",
+                    "label": "عكس موضع الصورة والنص",
+                    "format": "switch",
+                    "value": false,
+                    "selected": false,
+                    "required": false
+                }
+            ]
+        },
+        {
+            "key": "layan-drop-countdown-04",
+            "title": {
+                "en": "Layan Limited Drop Countdown",
+                "ar": "عدّاد تنازلي للإصدارات والعروض"
+            },
+            "icon": "sicon-calendar-time",
+            "path": "home.layan-drop-countdown",
+            "fields": [
+                {
+                    "type": "string",
+                    "icon": "sicon-award-ribbon",
+                    "id": "badge",
+                    "label": "الشارة",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "LIMITED DROP",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "title",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "عرض الموسم المحدود ينتهي قريباً",
+                    "required": true
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-typography",
+                    "id": "description",
+                    "label": "الوصف",
+                    "multilanguage": true,
+                    "format": "textarea",
+                    "value": "احجزي قطعتك المختارة قبل نفاد الكمية المحدودة.",
+                    "required": false
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-calendar-date",
+                    "id": "end_date",
+                    "label": "تاريخ الانتهاء (YYYY-MM-DD HH:MM)",
+                    "format": "text",
+                    "placeholder": "2026-12-31 23:59",
+                    "value": "2026-12-31 23:59",
+                    "required": true
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "cta_label",
+                    "label": "نص الزر",
+                    "multilanguage": true,
+                    "format": "text",
+                    "value": "اغتنمي العرض",
+                    "required": false
+                },
+                {
+                    "type": "items",
+                    "icon": "sicon-link",
+                    "id": "cta_url",
+                    "label": "رابط الزر",
+                    "format": "variable-list",
+                    "searchable": true,
+                    "source": "custom",
+                    "sources": [
+                        { "label": "التخفيضات", "key": "offers_link", "value": "offers_link" },
+                        { "label": "تصنيف", "key": "categories", "value": "categories" },
+                        { "label": "رابط خارجي", "key": "custom", "value": "custom" }
+                    ],
+                    "required": false
+                }
+            ]
+        },
         {
             "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
             "title": {
@@ -2468,7 +3049,7 @@
     },
     "support_url": "https://salla.com/",
     "description": {
-        "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
-        "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
+        "ar": "ثيم ليان الداكن الفاخر للأزياء والهوت كوتور (React) — تصميم عصري مرن يدعم التحكم بمكان الشعار وحزم الألوان الفاخرة ومكوّنات بيعية متقدمة لمتاجر سلة",
+        "en": "Layan Dark Haute Couture React Theme for Salla — luxury fashion design with flexible logo positioning, color presets, and high-converting storefront components"
     }
 }

@@ -29,6 +29,10 @@ import {
   FeaturedProductsWithSpecialProduct,
 } from './components/home/FeaturedProducts';
 import { PhotosSliderWithText } from './components/home/PhotosSliderWithText';
+import { LayanEditorialHero } from './components/home/LayanEditorialHero';
+import { LayanBrandStatements } from './components/home/LayanBrandStatements';
+import { LayanSpotlightBanner } from './components/home/LayanSpotlightBanner';
+import { LayanDropCountdown } from './components/home/LayanDropCountdown';
 import { registerThemeHooks } from './hooks';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
 
@@ -81,6 +85,10 @@ registerHomeComponents({
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
+  'layan-editorial-hero': LayanEditorialHero,
+  'layan-brand-statements': LayanBrandStatements,
+  'layan-spotlight-banner': LayanSpotlightBanner,
+  'layan-drop-countdown': LayanDropCountdown,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles

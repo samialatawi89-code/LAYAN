@@ -1,7 +1,7 @@
 {
-  "name": "@salla.sa/theme-raed",
-  "version": "1.0.57",
-  "description": "Raed — Salla React storefront theme starter: a TanStack Start (workerd SSR) storefront powered by @salla.sa/twilight-theme-engine",
+  "name": "layan-theme-react",
+  "version": "1.0.0",
+  "description": "Layan Dark Haute Couture — Salla React storefront theme powered by @salla.sa/twilight-theme-engine",
   "type": "module",
   "scripts": {
     "dev": "vite dev",

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import themeTranslations from 'virtual:twilight/theme-translations';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
@@ -185,11 +185,34 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
   const squarePhotos = squarePhotosCover(theme?.settings?.squar_photo_bg_image_size)
     ? ' square-photos--cover'
     : '';
+  const layanSettings = theme?.settings as
+    | {
+        layan_color_preset?: string | Array<{ value?: string }>;
+        header_logo_position?: string | Array<{ value?: string }>;
+        header_logo_height?: number | string;
+        header_transparent_hero?: boolean;
+        mobile_products_columns?: string | Array<{ value?: string }>;
+      }
+    | undefined;
+  const pickVal = (raw: string | Array<{ value?: string }> | undefined, fallback: string) => {
+    const first = Array.isArray(raw) ? raw[0] : raw;
+    if (typeof first === 'string' && first) return first;
+    if (first && typeof first === 'object' && first.value) return first.value;
+    return fallback;
+  };
+  const layanPreset = pickVal(layanSettings?.layan_color_preset, 'dark-gold');
+  const layanLogoPos = pickVal(layanSettings?.header_logo_position, 'center');
+  const layanMobileCols = pickVal(layanSettings?.mobile_products_columns, '2');
+  const layanLogoHeight = Number(layanSettings?.header_logo_height) || 44;
+  const layanTransparent = layanSettings?.header_transparent_hero
+    ? ' layan-header-transparent'
+    : '';
 
   return (
     <>
       <div
-        className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
+        className={`app-inner theme-layan layan-preset-${layanPreset} layan-logo-${layanLogoPos} layan-mobile-cols-${layanMobileCols}${layanTransparent} flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
+        style={{ '--layan-logo-height': `${layanLogoHeight}px` } as CSSProperties}
         suppressHydrationWarning
       >
         <StorePalette />

@@ -4,6 +4,8 @@ import type { BlockScope } from '@salla.sa/twilight-theme-engine/api/home';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { AddProductToast } from '../components/cart';
 import { DigitalFilesSettings } from '../components/product';
+import { LayanSizeGuide } from '../components/common/LayanSizeGuide';
+import { LayanVipStylist } from '../components/common/LayanVipStylist';
 
 /**
  * The thank-you page hooks, in render order. The merchant's thank-you blocks
@@ -47,15 +49,23 @@ export function registerThemeHooks() {
     50
   );
 
-  // Register DigitalFilesSettings at product:single.description hook slot
-  // Receives product from ProductDetails via context prop
+  // Register DigitalFilesSettings + LayanSizeGuide at product:single.description hook slot
   hookRegistry.register(
     HookName.PRODUCT_DESCRIPTION,
     (context: HookContext) => {
       const { product } = context as { product?: Product };
-      if (!product?.digital_files_settings) return null;
-      return <DigitalFilesSettings {...product.digital_files_settings} />;
+      return (
+        <>
+          {product?.digital_files_settings ? (
+            <DigitalFilesSettings {...product.digital_files_settings} />
+          ) : null}
+          <LayanSizeGuide />
+        </>
+      );
     },
     50
   );
+
+  // Register floating VIP Stylist WhatsApp assistant at body:end
+  hookRegistry.register(HookName.BODY_END, () => <LayanVipStylist />, 60);
 }
