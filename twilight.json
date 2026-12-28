@@ -468,47 +468,366 @@
             "type": "static",
             "format": "title",
             "id": "static-label-layan",
-            "value": "<div class='rounded-lg' style='background-color: #0c0b0a; border: 1px solid #d4af37; display: flex; justify-content: center; align-items: center; padding: 15px; margin-bottom: 20px !important;'><h6 style='color: #d4af37; font-size: 15px; font-weight: bold;'>إعدادات ثيم ليان الفاخر (Layan Haute Couture)</h6></div>",
+            "value": "<div class='rounded-lg' style='background-color: #0c0b0a; border: 1px solid #d4af37; display: flex; justify-content: center; align-items: center; padding: 15px; margin-bottom: 20px !important;'><h6 style='color: #d4af37; font-size: 15px; font-weight: bold;'>أنماط ليان كوتور</h6></div>",
             "variant": "h6"
         },
         {
             "id": "layan_color_preset",
             "type": "items",
             "format": "dropdown-list",
-            "label": "الهوية اللونية الفاخرة (Color Preset)",
-            "description": "اختر إحدى الهويات اللونية الأربع المتكاملة (الأسود والذهبي، الزمردي والذهبي، الفحمي والوردي الذهبي، أو العاجي والذهبي)",
+            "label": "أنماط ليان كوتور",
+            "description": "اختر النمط التصميمي الرسمي لمتجرك (لكل نمط إعداداته وتخصيصاته المستقلة دون مسح إعدادات الأنماط الأخرى)",
             "icon": "sicon-palette",
             "selected": [
                 {
-                    "label": "الأسود والذهبي (Dark Gold - الافتراضي)",
-                    "value": "dark-gold",
-                    "key": "layan-preset-dark-gold"
+                    "label": "LAYAN NOIR",
+                    "value": "layan-noir",
+                    "key": "layan-style-noir"
                 }
             ],
             "options": [
                 {
-                    "label": "الأسود والذهبي (Dark Gold - الافتراضي)",
-                    "value": "dark-gold",
-                    "key": "layan-preset-dark-gold"
+                    "label": "LAYAN NOIR",
+                    "value": "layan-noir",
+                    "key": "layan-style-noir"
                 },
                 {
-                    "label": "الزمردي والذهبي (Emerald Gold)",
-                    "value": "emerald-gold",
-                    "key": "layan-preset-emerald-gold"
+                    "label": "LAYAN IVORY",
+                    "value": "layan-ivory",
+                    "key": "layan-style-ivory"
                 },
                 {
-                    "label": "الفحمي والوردي الذهبي (Rose Gold)",
-                    "value": "rose-gold",
-                    "key": "layan-preset-rose-gold"
-                },
-                {
-                    "label": "العاجي الدافئ والذهبي (Ivory Gold)",
-                    "value": "ivory-gold",
-                    "key": "layan-preset-ivory-gold"
+                    "label": "LAYAN EMERALD",
+                    "value": "layan-emerald",
+                    "key": "layan-style-emerald"
                 }
             ],
             "source": "Manual",
             "required": false
+        },
+        {
+            "type": "static",
+            "format": "description",
+            "id": "layan-style-preview-noir",
+            "value": "<div style='border:1px solid #d4af37;border-radius:8px;overflow:hidden;background:#0c0b0a;color:#fff;margin-bottom:12px;'><img src='/images/styles/layan-noir.svg' alt='LAYAN NOIR' style='width:100%;display:block;'/><div style='padding:10px 12px;'><div style='font-size:11px;color:#d4af37;font-weight:700;margin-bottom:4px;'>النمط المحدد حالياً: LAYAN NOIR</div><div style='font-size:12px;color:#c7c1ba;'>النمط الافتراضي المعتمد: أسود ملكي وفحمي وذهبي، مع هيرو سينمائي وهيدر شفاف فاخر.</div></div></div>",
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-noir"
+                }
+            ]
+        },
+        {
+            "type": "static",
+            "format": "description",
+            "id": "layan-style-preview-ivory",
+            "value": "<div style='border:1px solid #b38b2d;border-radius:8px;overflow:hidden;background:#f8f4ec;color:#1c1915;margin-bottom:12px;'><img src='/images/styles/layan-ivory.svg' alt='LAYAN IVORY' style='width:100%;display:block;'/><div style='padding:10px 12px;'><div style='font-size:11px;color:#8f6c1c;font-weight:700;margin-bottom:4px;'>النمط المحدد حالياً: LAYAN IVORY</div><div style='font-size:12px;color:#62594e;'>عاجي دافئ وكريمي مع ذهبي شامبين ونصوص فحمية واضحة وبطاقات منتجات فاتحة.</div></div></div>",
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-ivory"
+                }
+            ]
+        },
+        {
+            "type": "static",
+            "format": "description",
+            "id": "layan-style-preview-emerald",
+            "value": "<div style='border:1px solid #d4af37;border-radius:8px;overflow:hidden;background:#07140f;color:#f5f8f6;margin-bottom:12px;'><img src='/images/styles/layan-emerald.svg' alt='LAYAN EMERALD' style='width:100%;display:block;'/><div style='padding:10px 12px;'><div style='font-size:11px;color:#d4af37;font-weight:700;margin-bottom:4px;'>النمط المحدد حالياً: LAYAN EMERALD</div><div style='font-size:12px;color:#97aba1;'>زمردي ملكي عميق مع ذهبي فاخر وتباين مريح دون مبالغة في اللون الأخضر.</div></div></div>",
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-emerald"
+                }
+            ]
+        },
+        {
+            "id": "noir_custom_accent",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون التمييز المخصص لنمط LAYAN NOIR (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-noir"
+                }
+            ]
+        },
+        {
+            "id": "noir_custom_bg",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون الخلفية المخصص لنمط LAYAN NOIR (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-noir"
+                }
+            ]
+        },
+        {
+            "id": "noir_custom_surface",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون الأسطح والبطاقات لنمط LAYAN NOIR (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-noir"
+                }
+            ]
+        },
+        {
+            "id": "noir_custom_text",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون النصوص لنمط LAYAN NOIR (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-noir"
+                }
+            ]
+        },
+        {
+            "id": "noir_reset_defaults",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-refresh",
+            "label": "استعادة الألوان الافتراضية لنمط LAYAN NOIR",
+            "description": "فعّل هذا الخيار لتجاهل الألوان المخصصة والعودة للألوان الرسمية للنمط فوراً",
+            "value": false,
+            "selected": false,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-noir"
+                }
+            ]
+        },
+        {
+            "id": "ivory_custom_accent",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون التمييز المخصص لنمط LAYAN IVORY (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-ivory"
+                }
+            ]
+        },
+        {
+            "id": "ivory_custom_bg",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون الخلفية المخصص لنمط LAYAN IVORY (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-ivory"
+                }
+            ]
+        },
+        {
+            "id": "ivory_custom_surface",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون الأسطح والبطاقات لنمط LAYAN IVORY (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-ivory"
+                }
+            ]
+        },
+        {
+            "id": "ivory_custom_text",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون النصوص لنمط LAYAN IVORY (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-ivory"
+                }
+            ]
+        },
+        {
+            "id": "ivory_reset_defaults",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-refresh",
+            "label": "استعادة الألوان الافتراضية لنمط LAYAN IVORY",
+            "description": "فعّل هذا الخيار لتجاهل الألوان المخصصة والعودة للألوان الرسمية للنمط فوراً",
+            "value": false,
+            "selected": false,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-ivory"
+                }
+            ]
+        },
+        {
+            "id": "emerald_custom_accent",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون التمييز المخصص لنمط LAYAN EMERALD (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-emerald"
+                }
+            ]
+        },
+        {
+            "id": "emerald_custom_bg",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون الخلفية المخصص لنمط LAYAN EMERALD (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-emerald"
+                }
+            ]
+        },
+        {
+            "id": "emerald_custom_surface",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون الأسطح والبطاقات لنمط LAYAN EMERALD (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-emerald"
+                }
+            ]
+        },
+        {
+            "id": "emerald_custom_text",
+            "type": "string",
+            "format": "color",
+            "icon": "sicon-color-palette",
+            "label": "لون النصوص لنمط LAYAN EMERALD (اختياري)",
+            "value": null,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-emerald"
+                }
+            ]
+        },
+        {
+            "id": "emerald_reset_defaults",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-refresh",
+            "label": "استعادة الألوان الافتراضية لنمط LAYAN EMERALD",
+            "description": "فعّل هذا الخيار لتجاهل الألوان المخصصة والعودة للألوان الرسمية للنمط فوراً",
+            "value": false,
+            "selected": false,
+            "required": false,
+            "conditions": [
+                {
+                    "id": "layan_color_preset",
+                    "operation": "=",
+                    "value": "layan-emerald"
+                }
+            ]
+        },
+        {
+            "id": "layan_accent_choice",
+            "type": "items",
+            "format": "dropdown-list",
+            "icon": "sicon-sparkles",
+            "label": "لون تمييز اختياري (التخصيص المتقدم)",
+            "description": "خيارات ألوان تمييز إضافية مثل الوردي الذهبي (Rose Gold) يمكن تطبيقها فوق أي نمط",
+            "source": "Manual",
+            "required": false,
+            "selected": [
+                {
+                    "label": "لون النمط الافتراضي",
+                    "value": "style-default",
+                    "key": "layan-accent-default"
+                }
+            ],
+            "options": [
+                {
+                    "label": "لون النمط الافتراضي",
+                    "value": "style-default",
+                    "key": "layan-accent-default"
+                },
+                {
+                    "label": "وردي ذهبي هادئ (Rose Gold)",
+                    "value": "rose-gold",
+                    "key": "layan-accent-rose-gold"
+                },
+                {
+                    "label": "ذهبي شامبين (Champagne Gold)",
+                    "value": "champagne-gold",
+                    "key": "layan-accent-champagne"
+                },
+                {
+                    "label": "عنابي ملكي (Royal Burgundy)",
+                    "value": "royal-burgundy",
+                    "key": "layan-accent-burgundy"
+                }
+            ]
         },
         {
             "id": "layan_custom_accent",
@@ -3830,10 +4149,10 @@
                     }
                 },
                 {
-                    "id": "layan-dark-gold",
+                    "id": "layan-noir",
                     "name": {
-                        "ar": "ليان: الأسود والذهبي",
-                        "en": "Layan: Dark Gold"
+                        "ar": "LAYAN NOIR",
+                        "en": "LAYAN NOIR"
                     },
                     "colors": {
                         "primary": "#d4af37",
@@ -3843,94 +4162,29 @@
                     }
                 },
                 {
-                    "id": "layan-emerald-gold",
+                    "id": "layan-ivory",
                     "name": {
-                        "ar": "ليان: الزمردي والذهبي",
-                        "en": "Layan: Emerald Gold"
+                        "ar": "LAYAN IVORY",
+                        "en": "LAYAN IVORY"
+                    },
+                    "colors": {
+                        "primary": "#b38b2d",
+                        "background": "#f8f4ec",
+                        "surface": "#ffffff",
+                        "text": "#1c1915"
+                    }
+                },
+                {
+                    "id": "layan-emerald",
+                    "name": {
+                        "ar": "LAYAN EMERALD",
+                        "en": "LAYAN EMERALD"
                     },
                     "colors": {
                         "primary": "#d4af37",
-                        "background": "#07130e",
-                        "surface": "#0d1e17",
-                        "text": "#f7f9f8"
-                    }
-                },
-                {
-                    "id": "layan-rose-gold",
-                    "name": {
-                        "ar": "ليان: الفحمي والوردي الذهبي",
-                        "en": "Layan: Rose Gold"
-                    },
-                    "colors": {
-                        "primary": "#d698a0",
-                        "background": "#110e10",
-                        "surface": "#1b1619",
-                        "text": "#fdfafb"
-                    }
-                },
-                {
-                    "id": "layan-ivory-gold",
-                    "name": {
-                        "ar": "ليان: العاجي الدافئ والذهبي",
-                        "en": "Layan: Ivory Gold"
-                    },
-                    "colors": {
-                        "primary": "#b08a28",
-                        "background": "#f8f4ec",
-                        "surface": "#ffffff",
-                        "text": "#1b1814"
-                    }
-                },
-                {
-                    "id": "sunset",
-                    "name": {
-                        "ar": "غروب",
-                        "en": "Sunset"
-                    },
-                    "colors": {
-                        "primary": "#c2410c",
-                        "background": "#fff8f1",
-                        "surface": "#ffffff",
-                        "text": "#1c1917"
-                    }
-                },
-                {
-                    "id": "teal",
-                    "name": {
-                        "ar": "فيروزي",
-                        "en": "Turquoise"
-                    },
-                    "colors": {
-                        "primary": "#0f766e",
-                        "background": "#f2fbf9",
-                        "surface": "#ffffff",
-                        "text": "#06302c"
-                    }
-                },
-                {
-                    "id": "berry",
-                    "name": {
-                        "ar": "توت",
-                        "en": "Berry"
-                    },
-                    "colors": {
-                        "primary": "#9f1239",
-                        "background": "#fff5f6",
-                        "surface": "#ffffff",
-                        "text": "#24070f"
-                    }
-                },
-                {
-                    "id": "oud",
-                    "name": {
-                        "ar": "عود",
-                        "en": "Oud"
-                    },
-                    "colors": {
-                        "primary": "#8a5a2b",
-                        "background": "#fbf7f1",
-                        "surface": "#ffffff",
-                        "text": "#2a1b0e"
+                        "background": "#07140f",
+                        "surface": "#0d2018",
+                        "text": "#f5f8f6"
                     }
                 }
             ]

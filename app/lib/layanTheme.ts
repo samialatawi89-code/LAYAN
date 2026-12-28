@@ -1,14 +1,19 @@
 import type { CSSProperties } from 'react';
 
-export type LayanPresetId = 'dark-gold' | 'emerald-gold' | 'rose-gold' | 'ivory-gold';
+export type LayanStyleId = 'layan-noir' | 'layan-ivory' | 'layan-emerald';
+/** Backward-compatible alias for code/tests referencing the previous type name. */
+export type LayanPresetId = LayanStyleId;
+
 export type LayanRadiusMode = 'sharp' | 'soft';
 export type LayanBtnPrimaryStyle = 'solid' | 'outline' | 'glass';
 export type LayanBtnSecondaryStyle = 'outline' | 'ghost' | 'solid';
 export type LayanBtnShape = 'inherit' | 'sharp' | 'soft' | 'pill';
 export type LayanBtnHoverEffect = 'lift' | 'glow' | 'shimmer' | 'none';
 
-export interface LayanPresetTokens {
-  id: LayanPresetId;
+export interface LayanStyleTokens {
+  id: LayanStyleId;
+  shortName: 'noir' | 'ivory' | 'emerald';
+  displayName: string;
   isLight: boolean;
   bg: string;
   bgDeep: string;
@@ -23,11 +28,17 @@ export interface LayanPresetTokens {
   border: string;
   borderAccent: string;
   onAccent: string;
+  heroOverlayFrom: string;
+  heroOverlayMid: string;
+  heroOverlayTo: string;
+  headerOverHeroBg: string;
 }
 
-export const LAYAN_PRESETS: Record<LayanPresetId, LayanPresetTokens> = {
-  'dark-gold': {
-    id: 'dark-gold',
+export const LAYAN_STYLES: Record<LayanStyleId, LayanStyleTokens> = {
+  'layan-noir': {
+    id: 'layan-noir',
+    shortName: 'noir',
+    displayName: 'LAYAN NOIR',
     isLight: false,
     bg: '#0c0b0a',
     bgDeep: '#070706',
@@ -42,57 +53,84 @@ export const LAYAN_PRESETS: Record<LayanPresetId, LayanPresetTokens> = {
     border: 'rgba(255, 255, 255, 0.12)',
     borderAccent: 'rgba(212, 175, 55, 0.36)',
     onAccent: '#0c0b0a',
+    heroOverlayFrom: 'rgba(12, 11, 10, 0.12)',
+    heroOverlayMid: 'rgba(12, 11, 10, 0.80)',
+    heroOverlayTo: 'rgba(12, 11, 10, 0.95)',
+    headerOverHeroBg:
+      'linear-gradient(180deg, rgba(12, 11, 10, 0.45) 0%, rgba(12, 11, 10, 0.14) 65%, transparent 100%)',
   },
-  'emerald-gold': {
-    id: 'emerald-gold',
+  'layan-ivory': {
+    id: 'layan-ivory',
+    shortName: 'ivory',
+    displayName: 'LAYAN IVORY',
+    isLight: true,
+    bg: '#f8f4ec',
+    bgDeep: '#efe8da',
+    surface: '#ffffff',
+    surfaceElevated: '#f3ede1',
+    accent: '#b38b2d',
+    accentDark: '#8f6c1c',
+    accentLight: '#dfc47c',
+    accentRgb: '179, 139, 45',
+    text: '#1c1915',
+    textMuted: '#62594e',
+    border: 'rgba(28, 25, 21, 0.13)',
+    borderAccent: 'rgba(179, 139, 45, 0.42)',
+    onAccent: '#ffffff',
+    heroOverlayFrom: 'rgba(28, 25, 21, 0.14)',
+    heroOverlayMid: 'rgba(28, 25, 21, 0.56)',
+    heroOverlayTo: 'rgba(28, 25, 21, 0.78)',
+    headerOverHeroBg:
+      'linear-gradient(180deg, rgba(28, 25, 21, 0.54) 0%, rgba(28, 25, 21, 0.16) 65%, transparent 100%)',
+  },
+  'layan-emerald': {
+    id: 'layan-emerald',
+    shortName: 'emerald',
+    displayName: 'LAYAN EMERALD',
     isLight: false,
-    bg: '#07130e',
-    bgDeep: '#040a07',
-    surface: '#0d1e17',
-    surfaceElevated: '#152c22',
+    bg: '#07140f',
+    bgDeep: '#040b08',
+    surface: '#0d2018',
+    surfaceElevated: '#142d22',
     accent: '#d4af37',
     accentDark: '#a9861d',
     accentLight: '#f3e5ab',
     accentRgb: '212, 175, 55',
-    text: '#f7f9f8',
-    textMuted: '#95a89f',
+    text: '#f5f8f6',
+    textMuted: '#97aba1',
     border: 'rgba(212, 175, 55, 0.18)',
     borderAccent: 'rgba(212, 175, 55, 0.42)',
-    onAccent: '#07130e',
+    onAccent: '#07140f',
+    heroOverlayFrom: 'rgba(7, 20, 15, 0.16)',
+    heroOverlayMid: 'rgba(7, 20, 15, 0.74)',
+    heroOverlayTo: 'rgba(7, 20, 15, 0.94)',
+    headerOverHeroBg:
+      'linear-gradient(180deg, rgba(7, 20, 15, 0.56) 0%, rgba(7, 20, 15, 0.18) 65%, transparent 100%)',
   },
+};
+
+/** Backward-compatible export alias. */
+export const LAYAN_PRESETS = LAYAN_STYLES;
+
+/** Optional accent colors available in Advanced Customization (includes Rose Gold). */
+export const LAYAN_OPTIONAL_ACCENTS: Record<
+  string,
+  { accent: string; accentDark: string; accentLight: string }
+> = {
   'rose-gold': {
-    id: 'rose-gold',
-    isLight: false,
-    bg: '#110e10',
-    bgDeep: '#0a0809',
-    surface: '#1b1619',
-    surfaceElevated: '#251e22',
     accent: '#d698a0',
     accentDark: '#b3737d',
     accentLight: '#f5d8dc',
-    accentRgb: '214, 152, 160',
-    text: '#fdfafb',
-    textMuted: '#a7969a',
-    border: 'rgba(214, 152, 160, 0.18)',
-    borderAccent: 'rgba(214, 152, 160, 0.44)',
-    onAccent: '#110e10',
   },
-  'ivory-gold': {
-    id: 'ivory-gold',
-    isLight: true,
-    bg: '#f8f4ec',
-    bgDeep: '#efe9dc',
-    surface: '#ffffff',
-    surfaceElevated: '#f2ece0',
-    accent: '#b08a28',
-    accentDark: '#8c6b19',
-    accentLight: '#d8bc6c',
-    accentRgb: '176, 138, 40',
-    text: '#1b1814',
-    textMuted: '#635a4f',
-    border: 'rgba(27, 24, 20, 0.14)',
-    borderAccent: 'rgba(176, 138, 40, 0.42)',
-    onAccent: '#ffffff',
+  'champagne-gold': {
+    accent: '#c9a96e',
+    accentDark: '#9e7e46',
+    accentLight: '#f0dfc0',
+  },
+  'royal-burgundy': {
+    accent: '#a8324e',
+    accentDark: '#7d2036',
+    accentLight: '#e396a8',
   },
 };
 
@@ -148,6 +186,24 @@ type DropdownRaw = string | Array<{ value?: string }> | { value?: string } | nul
 
 export interface LayanThemeSettings {
   layan_color_preset?: DropdownRaw;
+  layan_accent_choice?: DropdownRaw;
+  /* Independent per-style overrides (preserved when switching between styles) */
+  noir_reset_defaults?: boolean;
+  noir_custom_accent?: string | null;
+  noir_custom_bg?: string | null;
+  noir_custom_surface?: string | null;
+  noir_custom_text?: string | null;
+  ivory_reset_defaults?: boolean;
+  ivory_custom_accent?: string | null;
+  ivory_custom_bg?: string | null;
+  ivory_custom_surface?: string | null;
+  ivory_custom_text?: string | null;
+  emerald_reset_defaults?: boolean;
+  emerald_custom_accent?: string | null;
+  emerald_custom_bg?: string | null;
+  emerald_custom_surface?: string | null;
+  emerald_custom_text?: string | null;
+  /* Shared / legacy advanced color overrides */
   layan_custom_accent?: string | null;
   layan_custom_accent_secondary?: string | null;
   layan_custom_bg?: string | null;
@@ -155,6 +211,7 @@ export interface LayanThemeSettings {
   layan_custom_text?: string | null;
   layan_custom_text_muted?: string | null;
   layan_custom_border?: string | null;
+  /* Typography, Radius, Buttons */
   layan_font_heading?: DropdownRaw;
   layan_font_arabic?: DropdownRaw;
   layan_font_latin?: DropdownRaw;
@@ -218,22 +275,34 @@ export function contrastOnHex(hex: string): '#0c0b0a' | '#ffffff' {
   const rgb = hexToRgbString(hex);
   if (!rgb) return '#0c0b0a';
   const [r, g, b] = rgb.split(',').map((v) => Number(v.trim()));
-  // YIQ perceptual brightness
   const yiq = (r * 299 + g * 587 + b * 114) / 1000;
   return yiq >= 145 ? '#0c0b0a' : '#ffffff';
 }
 
-export function normalizePreset(raw: DropdownRaw): LayanPresetId {
-  const val = pickDropdownValue(raw, 'dark-gold');
-  if (val === 'charcoal-rose' || val === 'rose-gold') return 'rose-gold';
-  if (val === 'emerald-gold') return 'emerald-gold';
-  if (val === 'ivory-gold') return 'ivory-gold';
-  return 'dark-gold';
+/**
+ * Safely migrates legacy saved style/preset values into the 3 official Layan Couture styles:
+ * - `dark-gold` / `layan-noir` -> `layan-noir`
+ * - `ivory-gold` / `layan-ivory` -> `layan-ivory`
+ * - `emerald-gold` / `layan-emerald` -> `layan-emerald`
+ * - `rose-gold` / `charcoal-rose` -> `layan-noir` (and preserves Rose Gold accent via `isLegacyRoseGold`)
+ * - Unknown / empty -> `layan-noir`
+ */
+export function normalizePreset(raw: DropdownRaw): LayanStyleId {
+  const val = pickDropdownValue(raw, 'layan-noir').toLowerCase();
+  if (val === 'layan-ivory' || val === 'ivory-gold' || val === 'ivory') return 'layan-ivory';
+  if (val === 'layan-emerald' || val === 'emerald-gold' || val === 'emerald') return 'layan-emerald';
+  return 'layan-noir';
+}
+
+export function isLegacyRoseGold(raw: DropdownRaw): boolean {
+  const val = pickDropdownValue(raw, '').toLowerCase();
+  return val === 'rose-gold' || val === 'charcoal-rose';
 }
 
 export interface ResolvedLayanTheme {
-  preset: LayanPresetId;
-  presetTokens: LayanPresetTokens;
+  preset: LayanStyleId;
+  style: LayanStyleId;
+  presetTokens: LayanStyleTokens;
   radiusMode: LayanRadiusMode;
   btnPrimaryStyle: LayanBtnPrimaryStyle;
   btnSecondaryStyle: LayanBtnSecondaryStyle;
@@ -244,23 +313,60 @@ export interface ResolvedLayanTheme {
 }
 
 export function resolveLayanTheme(settings?: LayanThemeSettings): ResolvedLayanTheme {
-  const preset = normalizePreset(settings?.layan_color_preset);
-  const tokens = LAYAN_PRESETS[preset];
+  const style = normalizePreset(settings?.layan_color_preset);
+  const tokens = LAYAN_STYLES[style];
+  const prefix = tokens.shortName; // 'noir' | 'ivory' | 'emerald'
 
-  const customAccent = sanitizeHexColor(settings?.layan_custom_accent);
-  const customAccentSecondary = sanitizeHexColor(settings?.layan_custom_accent_secondary);
-  const customBg = sanitizeHexColor(settings?.layan_custom_bg);
-  const customSurface = sanitizeHexColor(settings?.layan_custom_surface);
-  const customText = sanitizeHexColor(settings?.layan_custom_text);
-  const customTextMuted = sanitizeHexColor(settings?.layan_custom_text_muted);
-  const customBorder = sanitizeHexColor(settings?.layan_custom_border);
-  const customBtnBg = sanitizeHexColor(settings?.layan_btn_bg);
-  const customBtnText = sanitizeHexColor(settings?.layan_btn_text);
+  const resetDefaults = Boolean(
+    settings?.[`${prefix}_reset_defaults` as keyof LayanThemeSettings]
+  );
 
-  const accent = customAccent ?? tokens.accent;
-  const accentRgb = (customAccent ? hexToRgbString(customAccent) : undefined) ?? tokens.accentRgb;
-  const accentLight = customAccentSecondary ?? tokens.accentLight;
-  const onAccent = customAccent ? contrastOnHex(customAccent) : tokens.onAccent;
+  // Per-style independent overrides (ignored if merchant enabled reset_defaults for this style)
+  const styleAccent = resetDefaults
+    ? undefined
+    : sanitizeHexColor(settings?.[`${prefix}_custom_accent` as keyof LayanThemeSettings]);
+  const styleBg = resetDefaults
+    ? undefined
+    : sanitizeHexColor(settings?.[`${prefix}_custom_bg` as keyof LayanThemeSettings]);
+  const styleSurface = resetDefaults
+    ? undefined
+    : sanitizeHexColor(settings?.[`${prefix}_custom_surface` as keyof LayanThemeSettings]);
+  const styleText = resetDefaults
+    ? undefined
+    : sanitizeHexColor(settings?.[`${prefix}_custom_text` as keyof LayanThemeSettings]);
+
+  // Optional curated accent choice (e.g., Rose Gold moved to Advanced Customization)
+  const accentChoiceKey = resetDefaults
+    ? 'style-default'
+    : pickDropdownValue(settings?.layan_accent_choice, 'style-default');
+  const optionalAccent =
+    LAYAN_OPTIONAL_ACCENTS[accentChoiceKey] ??
+    (!resetDefaults && isLegacyRoseGold(settings?.layan_color_preset)
+      ? LAYAN_OPTIONAL_ACCENTS['rose-gold']
+      : undefined);
+
+  // Shared / legacy global overrides (also respected when resetDefaults is false)
+  const globalAccent = resetDefaults ? undefined : sanitizeHexColor(settings?.layan_custom_accent);
+  const customAccentSecondary = resetDefaults
+    ? undefined
+    : sanitizeHexColor(settings?.layan_custom_accent_secondary);
+  const globalBg = resetDefaults ? undefined : sanitizeHexColor(settings?.layan_custom_bg);
+  const globalSurface = resetDefaults ? undefined : sanitizeHexColor(settings?.layan_custom_surface);
+  const globalText = resetDefaults ? undefined : sanitizeHexColor(settings?.layan_custom_text);
+  const customTextMuted = resetDefaults
+    ? undefined
+    : sanitizeHexColor(settings?.layan_custom_text_muted);
+  const customBorder = resetDefaults ? undefined : sanitizeHexColor(settings?.layan_custom_border);
+  const customBtnBg = resetDefaults ? undefined : sanitizeHexColor(settings?.layan_btn_bg);
+  const customBtnText = resetDefaults ? undefined : sanitizeHexColor(settings?.layan_btn_text);
+
+  const resolvedCustomAccent = styleAccent ?? globalAccent ?? optionalAccent?.accent;
+  const accent = resolvedCustomAccent ?? tokens.accent;
+  const accentDark = styleAccent ?? globalAccent ?? optionalAccent?.accentDark ?? tokens.accentDark;
+  const accentLight = customAccentSecondary ?? optionalAccent?.accentLight ?? tokens.accentLight;
+  const accentRgb =
+    (resolvedCustomAccent ? hexToRgbString(resolvedCustomAccent) : undefined) ?? tokens.accentRgb;
+  const onAccent = resolvedCustomAccent ? contrastOnHex(resolvedCustomAccent) : tokens.onAccent;
 
   const headingFontKey = pickDropdownValue(settings?.layan_font_heading, 'Cormorant Garamond');
   const arabicFontKey = pickDropdownValue(settings?.layan_font_arabic, 'Readex Pro');
@@ -318,11 +424,11 @@ export function resolveLayanTheme(settings?: LayanThemeSettings): ResolvedLayanT
 
   const logoHeight = Number(settings?.header_logo_height) || 44;
 
-  const bg = customBg ?? tokens.bg;
-  const bgDeep = customBg ?? tokens.bgDeep;
-  const surface = customSurface ?? tokens.surface;
-  const surfaceElevated = customSurface ?? tokens.surfaceElevated;
-  const text = customText ?? tokens.text;
+  const bg = styleBg ?? globalBg ?? tokens.bg;
+  const bgDeep = styleBg ?? globalBg ?? tokens.bgDeep;
+  const surface = styleSurface ?? globalSurface ?? tokens.surface;
+  const surfaceElevated = styleSurface ?? globalSurface ?? tokens.surfaceElevated;
+  const text = styleText ?? globalText ?? tokens.text;
   const textMuted = customTextMuted ?? tokens.textMuted;
   const border = customBorder ?? tokens.border;
 
@@ -343,7 +449,7 @@ export function resolveLayanTheme(settings?: LayanThemeSettings): ResolvedLayanT
     '--layan-surface-elevated': surfaceElevated,
     '--layan-surface-elevated-rgb': surfaceElevatedRgb,
     '--layan-accent': accent,
-    '--layan-accent-dark': customAccent ?? tokens.accentDark,
+    '--layan-accent-dark': accentDark,
     '--layan-accent-light': accentLight,
     '--layan-accent-secondary': accentLight,
     '--layan-accent-rgb': accentRgb,
@@ -354,6 +460,10 @@ export function resolveLayanTheme(settings?: LayanThemeSettings): ResolvedLayanT
     '--layan-text-muted-rgb': textMutedRgb,
     '--layan-border': border,
     '--layan-border-accent': `rgba(${accentRgb}, 0.38)`,
+    '--layan-hero-overlay-from': tokens.heroOverlayFrom,
+    '--layan-hero-overlay-mid': tokens.heroOverlayMid,
+    '--layan-hero-overlay-to': tokens.heroOverlayTo,
+    '--layan-header-hero-bg': tokens.headerOverHeroBg,
     '--layan-font-serif': headingFont.css,
     '--layan-font-sans': `${arabicFont.css}, ${latinFont.css}`,
     '--layan-font-ar': arabicFont.css,
@@ -365,9 +475,7 @@ export function resolveLayanTheme(settings?: LayanThemeSettings): ResolvedLayanT
     '--layan-btn-bg': customBtnBg ?? accent,
     '--layan-btn-text': customBtnText ?? (customBtnBg ? contrastOnHex(customBtnBg) : onAccent),
     '--layan-logo-height': `${logoHeight}px`,
-    /* Bridge Salla Twilight / Tailwind surface & gray tokens so standard blocks
-       (Benefits, Testimonials, Categories, Blog, Brands, Inner Pages) inherit
-       the active Layan preset with zero white/grey seam gaps. */
+    /* Bridge Salla Twilight / Tailwind surface & gray tokens */
     '--theme-page': hexToSpaceRgb(bg, '12 11 10'),
     '--theme-surface': hexToSpaceRgb(surface, '20 19 18'),
     '--theme-surface-alt': hexToSpaceRgb(surfaceElevated, '28 26 24'),
@@ -379,13 +487,22 @@ export function resolveLayanTheme(settings?: LayanThemeSettings): ResolvedLayanT
     '--gray-500': hexToSpaceRgb(textMuted, '156 149 141'),
     '--gray-600': hexToSpaceRgb(textMuted, '156 149 141'),
     '--color-primary': accent,
-    '--color-primary-d': customAccent ?? tokens.accentDark,
+    '--color-primary-d': accentDark,
     '--color-primary-l': accentLight,
     '--color-primary-reverse': onAccent,
   };
 
+  // Emit official `layan-style-*` class plus backward-compatible `layan-preset-*` alias
+  const legacyPresetClass =
+    style === 'layan-ivory'
+      ? 'layan-preset-ivory-gold'
+      : style === 'layan-emerald'
+        ? 'layan-preset-emerald-gold'
+        : 'layan-preset-dark-gold';
+
   const classNames = [
-    `layan-preset-${preset}`,
+    `layan-style-${prefix}`,
+    legacyPresetClass,
     tokens.isLight ? 'layan-tone-light' : 'layan-tone-dark',
     `layan-radius-${radiusMode}`,
     `layan-btn-primary-${btnPrimaryStyle}`,
@@ -394,7 +511,8 @@ export function resolveLayanTheme(settings?: LayanThemeSettings): ResolvedLayanT
   ].join(' ');
 
   return {
-    preset,
+    preset: style,
+    style,
     presetTokens: tokens,
     radiusMode,
     btnPrimaryStyle,

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#f8f4ec"/>
+  <rect width="640" height="36" fill="#1c1915"/>
+  <rect x="0" y="36" width="640" height="1" fill="#b38b2d" opacity="0.45"/>
+  <text x="320" y="23" text-anchor="middle" fill="#dfc47c" font-family="Georgia,serif" font-size="11" letter-spacing="4">LAYAN IVORY</text>
+  <rect x="28" y="54" width="584" height="122" fill="#efe8da" stroke="#b38b2d" stroke-opacity="0.4"/>
+  <text x="320" y="108" text-anchor="middle" fill="#1c1915" font-family="Georgia,serif" font-size="24" letter-spacing="3">LAYAN IVORY</text>
+  <text x="320" y="132" text-anchor="middle" fill="#62594e" font-family="sans-serif" font-size="12">Warm Ivory • Cream • Champagne Gold</text>
+  <rect x="260" y="146" width="120" height="20" fill="#b38b2d"/>
+  <rect x="28" y="192" width="182" height="106" fill="#ffffff" stroke="#1c1915" stroke-opacity="0.14"/>
+  <rect x="229" y="192" width="182" height="106" fill="#ffffff" stroke="#b38b2d" stroke-opacity="0.45"/>
+  <rect x="430" y="192" width="182" height="106" fill="#ffffff" stroke="#1c1915" stroke-opacity="0.14"/>
+  <rect x="42" y="276" width="70" height="8" fill="#1c1915"/>
+  <rect x="243" y="276" width="70" height="8" fill="#b38b2d"/>
+  <rect x="444" y="276" width="70" height="8" fill="#1c1915"/>
+</svg>

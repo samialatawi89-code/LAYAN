@@ -160,5 +160,12 @@
   "layan.showcase.title": "Curated Collections",
   "layan.showcase.tab_fallback": "Collection",
   "layan.showcase.empty": "No products available in this collection yet.",
-  "layan.showcase.view_all": "View All"
+  "layan.showcase.view_all": "View All",
+  "layan.styles.section_title": "Layan Couture Styles",
+  "layan.styles.noir.name": "LAYAN NOIR",
+  "layan.styles.noir.desc": "Default signature style: deep obsidian, charcoal, and royal gold with cinematic hero and transparent header.",
+  "layan.styles.ivory.name": "LAYAN IVORY",
+  "layan.styles.ivory.desc": "Warm ivory and cream surfaces with champagne gold accents, crisp charcoal ink, and light editorial product cards.",
+  "layan.styles.emerald.name": "LAYAN EMERALD",
+  "layan.styles.emerald.desc": "Deep royal emerald surfaces with balanced gold accents and high-contrast editorial legibility."
 }

@@ -160,5 +160,12 @@
   "layan.showcase.title": "مجموعاتنا المختارة",
   "layan.showcase.tab_fallback": "مجموعة",
   "layan.showcase.empty": "لا توجد منتجات متاحة في هذا القسم حالياً.",
-  "layan.showcase.view_all": "عرض الكل"
+  "layan.showcase.view_all": "عرض الكل",
+  "layan.styles.section_title": "أنماط ليان كوتور",
+  "layan.styles.noir.name": "LAYAN NOIR",
+  "layan.styles.noir.desc": "النمط الافتراضي المعتمد: أسود ملكي وفحمي وذهبي، مع هيرو سينمائي وهيدر شفاف فاخر.",
+  "layan.styles.ivory.name": "LAYAN IVORY",
+  "layan.styles.ivory.desc": "عاجي دافئ وكريمي مع ذهبي شامبين ونصوص فحمية واضحة وبطاقات منتجات فاتحة.",
+  "layan.styles.emerald.name": "LAYAN EMERALD",
+  "layan.styles.emerald.desc": "زمردي ملكي عميق مع ذهبي فاخر وتباين مريح دون مبالغة في اللون الأخضر."
 }
