@@ -5,9 +5,13 @@
 
 :root {
   --layan-bg: #0c0b0a;
+  --layan-bg-rgb: 12, 11, 10;
   --layan-bg-deep: #070706;
+  --layan-bg-deep-rgb: 7, 7, 6;
   --layan-surface: #141312;
+  --layan-surface-rgb: 20, 19, 18;
   --layan-surface-elevated: #1c1a18;
+  --layan-surface-elevated-rgb: 28, 26, 24;
   --layan-border: rgba(255, 255, 255, 0.12);
   --layan-border-accent: rgba(212, 175, 55, 0.36);
   --layan-accent: #d4af37;
@@ -17,7 +21,9 @@
   --layan-accent-rgb: 212, 175, 55;
   --layan-on-accent: #0c0b0a;
   --layan-text: #ffffff;
+  --layan-text-rgb: 255, 255, 255;
   --layan-text-muted: #9c958d;
+  --layan-text-muted-rgb: 156, 149, 141;
   --layan-font-serif: 'Cormorant Garamond', Georgia, serif;
   --layan-font-sans: 'Readex Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --layan-font-ar: 'Readex Pro', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -93,29 +99,29 @@ html.dark .theme-layan {
 
   /* Top Utility Bar */
   .site-header__topnav {
-    background-color: #000000;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.72);
+    background-color: var(--layan-bg-deep);
+    border-bottom: 1px solid var(--layan-border);
+    color: rgba(var(--layan-text-rgb), 0.76);
   }
 
   /* Seamless Luxury Header */
   .site-header__bar {
-    background: linear-gradient(180deg, rgba(12, 11, 10, 0.96) 0%, rgba(12, 11, 10, 0.88) 100%);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    background: linear-gradient(180deg, rgba(var(--layan-bg-rgb), 0.96) 0%, rgba(var(--layan-bg-rgb), 0.88) 100%);
+    border-bottom: 1px solid rgba(var(--layan-accent-rgb), 0.18);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 
     &.is-scrolled {
-      background: rgba(12, 11, 10, 0.96);
-      border-bottom-color: rgba(212, 175, 55, 0.24);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      background: rgba(var(--layan-bg-rgb), 0.96);
+      border-bottom-color: rgba(var(--layan-accent-rgb), 0.26);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
   }
 
-  /* Nav links with animated gold underline on hover (exact demo.html detail) */
+  /* Nav links with animated accent underline on hover */
   .site-header__mainmenu .s-menu-root-level > a {
-    color: rgba(255, 255, 255, 0.86);
+    color: rgba(var(--layan-text-rgb), 0.86);
     font-size: 0.88rem;
     font-weight: 400;
     letter-spacing: 0.04em;
@@ -135,33 +141,33 @@ html.dark .theme-layan {
     }
 
     &:hover {
-      color: #ffffff;
+      color: var(--layan-text);
       &::after {
         width: calc(100% - 1.5rem);
       }
     }
   }
 
-  /* Header Action Icons & Gold Cart Counter */
+  /* Header Action Icons & Accent Cart Counter */
   .header-action {
-    color: #ffffff;
+    color: var(--layan-text);
     background: transparent;
     transition: color 0.3s var(--layan-ease), transform 0.3s var(--layan-ease);
 
     &:hover {
       color: var(--layan-accent);
-      background: rgba(212, 175, 55, 0.08);
+      background: rgba(var(--layan-accent-rgb), 0.1);
       transform: translateY(-2px);
     }
   }
 
   .s-cart-summary-count {
     background-color: var(--layan-accent) !important;
-    color: #0c0b0a !important;
+    color: var(--layan-on-accent) !important;
     font-weight: 700;
   }
 
-  /* Section Titles (matches demo.html catalog-header) */
+  /* Section Titles */
   .s-block__title {
     border-bottom: 1px solid var(--layan-border);
     padding-bottom: 18px;
@@ -170,9 +176,9 @@ html.dark .theme-layan {
     h2 {
       font-family: var(--layan-font-serif), var(--layan-font-sans);
       font-size: clamp(1.6rem, 3vw, 2.5rem);
-      font-weight: 400;
+      font-weight: var(--layan-heading-weight);
       letter-spacing: 0.04em;
-      color: #ffffff;
+      color: var(--layan-text);
     }
 
     p {
@@ -231,12 +237,12 @@ html.dark .theme-layan {
     }
 
     .s-product-card-promotion-title {
-      background: rgba(12, 11, 10, 0.78);
+      background: rgba(var(--layan-bg-rgb), 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      border: 1px solid rgba(var(--layan-accent-rgb), 0.45);
       color: var(--layan-accent);
-      border-radius: 0;
+      border-radius: var(--layan-radius-sm);
       font-size: 0.7rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -250,7 +256,7 @@ html.dark .theme-layan {
     }
 
     .s-product-card-content-title a {
-      color: #ffffff;
+      color: var(--layan-text);
       font-size: 0.98rem;
       font-weight: 500;
       line-height: 1.45;
@@ -267,7 +273,7 @@ html.dark .theme-layan {
     .s-product-card-price,
     .s-product-card-sale-price h4,
     .s-product-card-starting-price h4 {
-      color: #ffffff;
+      color: var(--layan-text);
       font-weight: 600;
       font-size: 1.08rem;
     }
@@ -293,20 +299,20 @@ html.dark .theme-layan {
       &:hover {
         background-color: var(--layan-accent);
         border-color: var(--layan-accent);
-        color: #0c0b0a;
+        color: var(--layan-on-accent);
       }
     }
   }
 
-  /* Minimalist Dark Footer (exact demo.html #070706) */
+  /* Minimalist Luxury Footer (follows active Layan preset) */
   .store-footer {
     background-color: var(--layan-bg-deep) !important;
     border-top: 1px solid var(--layan-border);
-    color: rgba(255, 255, 255, 0.76);
+    color: rgba(var(--layan-text-rgb), 0.78);
 
     .store-footer__inner {
       background-color: var(--layan-bg-deep) !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--layan-border);
     }
 
     h3 {
@@ -318,11 +324,11 @@ html.dark .theme-layan {
     }
 
     a {
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(var(--layan-text-rgb), 0.74);
       transition: color 0.25s ease, padding 0.25s ease;
 
       &:hover {
-        color: #ffffff;
+        color: var(--layan-text);
         padding-inline-start: 6px;
         opacity: 1;
       }
@@ -337,11 +343,11 @@ html.dark .theme-layan {
 }
 
 /* ==========================================================================
-   Top Luxury Announcement Ticker (exact demo.html .luxury-ticker)
+   Top Luxury Announcement Ticker
    ========================================================================== */
 .layan-announcement-bar {
-  background: #000000;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  background: var(--layan-bg-deep);
+  border-bottom: 1px solid rgba(var(--layan-accent-rgb), 0.24);
   color: var(--layan-accent);
   padding: 9px 16px;
   font-size: 0.75rem;
@@ -381,7 +387,7 @@ html.dark .theme-layan {
     font-weight: 500;
     letter-spacing: 6px;
     text-transform: uppercase;
-    color: #ffffff;
+    color: var(--layan-text);
     margin: 0 0 3px 0;
   }
 
@@ -474,8 +480,8 @@ html.dark .theme-layan {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #000000;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    background: var(--layan-bg-deep);
+    border-bottom: 1px solid rgba(var(--layan-accent-rgb), 0.24);
     color: var(--layan-accent);
     font-size: 0.74rem;
     letter-spacing: 1.8px;
@@ -499,8 +505,8 @@ html.dark .theme-layan {
     height: 68px;
     display: flex;
     align-items: center;
-    background: rgba(12, 11, 10, 0.94);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    background: rgba(var(--layan-bg-rgb), 0.94);
+    border-bottom: 1px solid rgba(var(--layan-accent-rgb), 0.18);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
     transition: background 0.38s ease, backdrop-filter 0.38s ease, border-color 0.38s ease, top 0.35s var(--layan-ease), box-shadow 0.38s ease;
@@ -514,7 +520,7 @@ html.dark .theme-layan {
       top: var(--app-safe-area-top, 0px);
       z-index: 44;
       transform: translate3d(0, 0, 0);
-      background: linear-gradient(180deg, rgba(12, 11, 10, 0.42) 0%, rgba(12, 11, 10, 0.14) 65%, transparent 100%);
+      background: linear-gradient(180deg, rgba(12, 11, 10, 0.45) 0%, rgba(12, 11, 10, 0.14) 65%, transparent 100%);
       border-bottom: 1px solid transparent;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
@@ -528,11 +534,11 @@ html.dark .theme-layan {
 
     .layan-header-bar.is-scrolled {
       transform: translate3d(0, 0, 0);
-      background: rgba(12, 11, 10, 0.94);
+      background: rgba(var(--layan-bg-rgb), 0.95);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      border-bottom: 1px solid rgba(var(--layan-accent-rgb), 0.24);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
   }
 
@@ -541,8 +547,8 @@ html.dark .theme-layan {
     inset-inline: 0;
     top: var(--app-safe-area-top, 0px);
     z-index: 44;
-    border-bottom-color: rgba(212, 175, 55, 0.22);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    border-bottom-color: rgba(var(--layan-accent-rgb), 0.24);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -650,7 +656,7 @@ html.dark .theme-layan {
   }
 
   .s-menu-root-level > a {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(var(--layan-text-rgb), 0.88);
     font-size: 0.84rem;
     font-weight: 400;
     letter-spacing: 0.03em;
@@ -672,14 +678,14 @@ html.dark .theme-layan {
     }
 
     &:hover {
-      color: #ffffff;
+      color: var(--layan-text);
       &::after {
         width: 100%;
       }
     }
   }
 
-  /* Dark Luxury Dropdown Submenus */
+  /* Luxury Dropdown Submenus */
   .s-menu-sub-menu {
     position: absolute;
     top: 100%;
@@ -689,7 +695,7 @@ html.dark .theme-layan {
     padding: 8px;
     background: var(--layan-surface);
     border: 1px solid var(--layan-border-accent);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -708,14 +714,14 @@ html.dark .theme-layan {
       justify-content: space-between;
       padding: 8px 12px;
       font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(var(--layan-text-rgb), 0.84);
       text-decoration: none;
       white-space: nowrap;
       transition: color 0.2s ease, background-color 0.2s ease;
 
       &:hover {
         color: var(--layan-accent);
-        background-color: rgba(212, 175, 55, 0.08);
+        background-color: rgba(var(--layan-accent-rgb), 0.1);
       }
     }
 
@@ -766,12 +772,12 @@ html.dark .theme-layan {
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
-      color: #ffffff !important;
+      color: var(--layan-text) !important;
     }
 
     svg,
     i {
-      color: #ffffff !important;
+      color: var(--layan-text) !important;
     }
   }
 }
@@ -785,14 +791,14 @@ html.dark .theme-layan {
   border-radius: 50%;
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--layan-text);
   cursor: pointer;
   position: relative;
   transition: color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
 
   &:hover {
     color: var(--layan-accent);
-    background-color: rgba(212, 175, 55, 0.1);
+    background-color: rgba(var(--layan-accent-rgb), 0.12);
     transform: translateY(-2px);
   }
 
@@ -802,10 +808,10 @@ html.dark .theme-layan {
   }
 }
 
-/* Force crisp white Cart Bag icon + sleek gold counter badge */
+/* Cart Bag icon + sleek accent counter badge */
 .layan-header__cart,
 salla-cart-summary.layan-header__cart {
-  color: #ffffff !important;
+  color: var(--layan-text) !important;
 
   .s-cart-summary-wrapper,
   .s-cart-summary-icon,
@@ -813,7 +819,7 @@ salla-cart-summary.layan-header__cart {
   button,
   i,
   svg {
-    color: #ffffff !important;
+    color: var(--layan-text) !important;
     stroke: currentColor;
   }
 
@@ -826,7 +832,7 @@ salla-cart-summary.layan-header__cart {
 
   .s-cart-summary-count {
     background-color: var(--layan-accent) !important;
-    color: #0c0b0a !important;
+    color: var(--layan-on-accent) !important;
     font-weight: 700;
     min-width: 18px;
     height: 18px;
@@ -921,10 +927,10 @@ salla-cart-summary.layan-header__cart {
     top: 14px;
     inset-inline-start: 14px;
     z-index: 3;
-    background: rgba(12, 11, 10, 0.76);
+    background: rgba(var(--layan-bg-rgb), 0.84);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(212, 175, 55, 0.45);
+    border: 1px solid rgba(var(--layan-accent-rgb), 0.45);
     color: var(--layan-accent);
     padding: 4px 11px;
     font-size: 0.68rem;
@@ -978,7 +984,7 @@ salla-cart-summary.layan-header__cart {
     line-height: 1.45;
 
     a {
-      color: #ffffff;
+      color: var(--layan-text);
       text-decoration: none;
       transition: color 0.3s var(--layan-ease);
     }
@@ -994,7 +1000,7 @@ salla-cart-summary.layan-header__cart {
   &__price {
     font-size: 1.08rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--layan-text);
 
     &.is-sale {
       color: var(--layan-accent);
@@ -1014,12 +1020,12 @@ salla-cart-summary.layan-header__cart {
     margin-top: 4px;
     padding: 5px 10px;
     font-size: 0.72rem;
-    color: var(--layan-accent-light);
-    background: rgba(212, 175, 55, 0.06);
-    border: 1px solid rgba(212, 175, 55, 0.2);
+    color: var(--layan-text-muted);
+    background: rgba(var(--layan-accent-rgb), 0.08);
+    border: 1px solid rgba(var(--layan-accent-rgb), 0.24);
 
     b {
-      color: #ffffff;
+      color: var(--layan-text);
     }
   }
 }
@@ -1068,8 +1074,8 @@ salla-cart-summary.layan-header__cart {
   &__title {
     font-family: var(--layan-font-serif), var(--layan-font-sans);
     font-size: clamp(1.8rem, 3.2vw, 3rem);
-    font-weight: 400;
-    color: #ffffff;
+    font-weight: var(--layan-heading-weight);
+    color: var(--layan-text);
     line-height: 1.15;
     margin: 0 0 8px 0;
   }
@@ -1125,9 +1131,9 @@ salla-cart-summary.layan-header__cart {
   }
 
   &.is-demand {
-    background: rgba(12, 11, 10, 0.8);
-    border-color: rgba(212, 175, 55, 0.55);
-    color: var(--layan-accent-light);
+    background: rgba(var(--layan-bg-rgb), 0.85);
+    border-color: rgba(var(--layan-accent-rgb), 0.55);
+    color: var(--layan-accent);
   }
 }
 
@@ -1135,11 +1141,11 @@ salla-cart-summary.layan-header__cart {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(12, 11, 10, 0.65);
+  background: rgba(var(--layan-bg-rgb), 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  border: 1px solid var(--layan-border);
+  color: var(--layan-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1166,11 +1172,11 @@ salla-cart-summary.layan-header__cart {
   width: 100%;
   padding: 14px 12px;
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(12, 11, 10, 0.92);
+  border-top: 1px solid var(--layan-border);
+  background: rgba(var(--layan-bg-rgb), 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #ffffff;
+  color: var(--layan-text);
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1189,7 +1195,7 @@ salla-cart-summary.layan-header__cart {
   &:hover:not(:disabled),
   &.is-added {
     background: var(--layan-accent);
-    color: #0c0b0a;
+    color: var(--layan-on-accent);
     font-weight: 700;
   }
 
@@ -1216,7 +1222,7 @@ html.dark .theme-layan {
 
     h1 {
       font-family: var(--layan-font-serif), var(--layan-font-sans);
-      color: #ffffff !important;
+      color: var(--layan-text) !important;
       font-weight: 500;
       letter-spacing: 0.02em;
     }
@@ -1242,8 +1248,8 @@ html.dark .theme-layan {
       display: block;
       margin: 16px 0;
       padding: 12px 14px;
-      background: rgba(212, 175, 55, 0.05);
-      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: rgba(var(--layan-accent-rgb), 0.06);
+      border: 1px solid rgba(var(--layan-accent-rgb), 0.24);
     }
   }
 }
@@ -1266,7 +1272,7 @@ html.dark .theme-layan {
     align-items: center;
     gap: 8px;
     font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(var(--layan-text-rgb), 0.86);
 
     i {
       color: var(--layan-accent);
@@ -1291,15 +1297,15 @@ html.dark .theme-layan {
   &__title {
     font-family: var(--layan-font-serif), var(--layan-font-sans);
     font-size: clamp(1.7rem, 3vw, 2.5rem);
-    font-weight: 400;
-    color: #ffffff;
+    font-weight: var(--layan-heading-weight);
+    color: var(--layan-text);
     margin: 0;
   }
 
   .cart-item {
     background: var(--layan-surface) !important;
     border: 1px solid var(--layan-border) !important;
-    border-radius: 0 !important;
+    border-radius: var(--layan-radius) !important;
     padding: 20px !important;
     margin-bottom: 16px !important;
     transition: border-color 0.25s ease;
@@ -1313,12 +1319,12 @@ html.dark .theme-layan {
   .s-cart-summary-box {
     background: var(--layan-surface) !important;
     border: 1px solid var(--layan-border-accent) !important;
-    border-radius: 0 !important;
+    border-radius: var(--layan-radius) !important;
   }
 }
 
 .layan-shipping-bar {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(20, 19, 18, 0.95) 100%);
+  background: linear-gradient(135deg, rgba(var(--layan-accent-rgb), 0.1) 0%, var(--layan-surface) 100%);
   border: 1px solid var(--layan-border-accent);
   padding: 16px 20px;
   margin-bottom: 24px;
@@ -1328,7 +1334,7 @@ html.dark .theme-layan {
     align-items: center;
     gap: 10px;
     font-size: 0.88rem;
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(var(--layan-text-rgb), 0.9);
     margin-bottom: 12px;
 
     i {
@@ -1337,14 +1343,14 @@ html.dark .theme-layan {
     }
 
     b {
-      color: var(--layan-accent-light);
+      color: var(--layan-accent);
     }
   }
 
   &__track {
     width: 100%;
     height: 6px;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--layan-border);
     overflow: hidden;
   }
 
@@ -1359,13 +1365,14 @@ html.dark .theme-layan {
    Unified Dark Haute Couture — Catalog Toolbar, Mobile Bar & Inner Pages
    ========================================================================== */
 html[data-color-scheme='dark'] .theme-layan,
-html.dark .theme-layan {
-  /* Category / Product Listing Toolbar (replaces white rounded Raed bar) */
+html.dark .theme-layan,
+.theme-layan {
+  /* Category / Product Listing Toolbar */
   .s-catalog-toolbar {
     background-color: var(--layan-surface) !important;
     border: 1px solid var(--layan-border) !important;
-    border-radius: 0 !important;
-    color: rgba(255, 255, 255, 0.85);
+    border-radius: var(--layan-radius) !important;
+    color: rgba(var(--layan-text-rgb), 0.88);
 
     .s-catalog-toolbar__options {
       border-color: var(--layan-border);
@@ -1374,9 +1381,9 @@ html.dark .theme-layan {
     .s-catalog-toolbar__sort,
     .s-catalog-toolbar__filters-toggle,
     .s-catalog-toolbar__filters-trigger {
-      color: rgba(255, 255, 255, 0.86) !important;
+      color: rgba(var(--layan-text-rgb), 0.88) !important;
       &:hover {
-        background-color: rgba(212, 175, 55, 0.1) !important;
+        background-color: rgba(var(--layan-accent-rgb), 0.12) !important;
         color: var(--layan-accent) !important;
       }
     }
@@ -1385,7 +1392,7 @@ html.dark .theme-layan {
       color: var(--layan-text-muted);
       &[aria-pressed='true'],
       &:hover {
-        background-color: rgba(212, 175, 55, 0.14) !important;
+        background-color: rgba(var(--layan-accent-rgb), 0.14) !important;
         color: var(--layan-accent) !important;
       }
     }
@@ -1396,22 +1403,22 @@ html.dark .theme-layan {
   #filters-menu-mobile {
     .s-filters-widget-container {
       border-color: var(--layan-border);
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(var(--layan-text-rgb), 0.88);
     }
   }
 
-  /* Luxury Dark Mobile Bottom Navigation Bar */
+  /* Luxury Mobile Bottom Navigation Bar */
   .mobile-bottom-bar {
-    background: rgba(12, 11, 10, 0.96) !important;
+    background: rgba(var(--layan-bg-rgb), 0.96) !important;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-top: 1px solid var(--layan-border-accent) !important;
-    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
 
     .mobile-bottom-bar__item,
     a,
     button {
-      color: rgba(255, 255, 255, 0.72) !important;
+      color: rgba(var(--layan-text-rgb), 0.72) !important;
 
       &.is-active,
       &[aria-current='page'],
@@ -1421,7 +1428,7 @@ html.dark .theme-layan {
     }
   }
 
-  /* Inner Pages Unified Dark Surfaces (Account, Orders, Blog, Brands, Loyalty, Thank You) */
+  /* Unified Surfaces across Standard Home Blocks (Benefits, Testimonials, Blog, Brands) & Inner Pages */
   .product-entry,
   .s-comments-product,
   .brand-card,
@@ -1429,10 +1436,29 @@ html.dark .theme-layan {
   .account-card,
   .order-card,
   .loyalty-card,
-  .s-block--full-bg {
+  .s-block--full-bg,
+  .s-block--features,
+  .s-block--testimonials,
+  .s-block--blog {
     background-color: var(--layan-surface) !important;
     border-color: var(--layan-border) !important;
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--layan-text);
+  }
+
+  /* Eliminate jarring white/empty gaps between adjacent homepage sections */
+  #main-content > .s-block,
+  #main-content > div > .s-block {
+    background-color: var(--layan-bg);
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .s-block--features .s-block--features__item,
+  .s-block--categories .category-card,
+  .s-block--brands .brand-item {
+    background-color: var(--layan-surface-elevated);
+    border-color: var(--layan-border);
+    color: var(--layan-text);
   }
 }
 
@@ -1455,22 +1481,21 @@ html.dark .theme-layan {
   justify-content: center;
   gap: 12px;
   padding: 16px 40px;
-  border-radius: 0;
-  background: linear-gradient(135deg, var(--layan-accent) 0%, var(--layan-accent-dark) 100%);
-  color: #0c0b0a;
+  border-radius: var(--layan-btn-radius);
+  background: linear-gradient(135deg, var(--layan-btn-bg) 0%, var(--layan-accent-dark) 100%);
+  color: var(--layan-btn-text);
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 8px 30px rgba(var(--layan-accent-rgb), 0.25);
   transition: all 0.3s var(--layan-ease);
 
   &:hover {
-    background: #ffffff;
-    color: #0c0b0a;
+    filter: brightness(1.08);
     transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(255, 255, 255, 0.3);
+    box-shadow: 0 12px 35px rgba(var(--layan-accent-rgb), 0.32);
   }
 }
 
@@ -1480,8 +1505,8 @@ html.dark .theme-layan {
   justify-content: center;
   gap: 10px;
   padding: 15px 34px;
-  border-radius: 0;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--layan-btn-radius);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   color: #ffffff;
   font-size: 0.92rem;
   font-weight: 400;
@@ -1491,8 +1516,8 @@ html.dark .theme-layan {
   transition: all 0.3s var(--layan-ease);
 
   &:hover {
-    border-color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--layan-accent);
+    background-color: rgba(var(--layan-accent-rgb), 0.14);
     color: #ffffff;
   }
 }
@@ -1610,9 +1635,9 @@ html.dark .theme-layan {
    2. Brand Statements 01-04 (exact demo.html .statement-section)
    ========================================================================== */
 .layan-statements {
-  background: linear-gradient(180deg, #11100f 0%, #161514 100%);
-  border-top: 1px solid rgba(212, 175, 55, 0.15);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  background: linear-gradient(180deg, var(--layan-surface) 0%, var(--layan-surface-elevated) 100%);
+  border-top: 1px solid rgba(var(--layan-accent-rgb), 0.18);
+  border-bottom: 1px solid rgba(var(--layan-accent-rgb), 0.18);
   padding: 50px 24px;
 
   &__grid {
@@ -1631,9 +1656,9 @@ html.dark .theme-layan {
 }
 
 .layan-statement-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
+  background: rgba(var(--layan-bg-rgb), 0.45);
+  border: 1px solid var(--layan-border);
+  border-radius: var(--layan-radius);
   padding: 28px 24px;
   position: relative;
   overflow: hidden;
@@ -1651,10 +1676,10 @@ html.dark .theme-layan {
   }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(212, 175, 55, 0.35);
+    background: var(--layan-surface);
+    border-color: rgba(var(--layan-accent-rgb), 0.42);
     transform: translateY(-4px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
 
     &::before {
       width: 100%;
@@ -1662,7 +1687,7 @@ html.dark .theme-layan {
 
     .layan-statement-card__icon {
       transform: scale(1.15);
-      color: #ffffff;
+      color: var(--layan-accent);
     }
   }
 
@@ -1678,8 +1703,8 @@ html.dark .theme-layan {
     font-size: 1.15rem;
     font-weight: 600;
     color: var(--layan-accent);
-    background: rgba(212, 175, 55, 0.08);
-    border: 1px solid rgba(212, 175, 55, 0.25);
+    background: rgba(var(--layan-accent-rgb), 0.1);
+    border: 1px solid rgba(var(--layan-accent-rgb), 0.28);
     padding: 4px 14px;
     border-radius: 20px;
     letter-spacing: 2px;
@@ -1687,15 +1712,15 @@ html.dark .theme-layan {
 
   &__icon {
     font-size: 1.25rem;
-    color: var(--layan-accent-light);
-    opacity: 0.85;
+    color: var(--layan-accent);
+    opacity: 0.9;
     transition: transform 0.4s ease, color 0.4s ease;
   }
 
   &__title {
     font-size: 1.05rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--layan-text);
     margin-bottom: 8px;
   }
 
@@ -1756,15 +1781,15 @@ html.dark .theme-layan {
   &__title {
     font-family: var(--layan-font-serif), var(--layan-font-sans);
     font-size: clamp(1.8rem, 3.2vw, 3rem);
-    font-weight: 400;
+    font-weight: var(--layan-heading-weight);
     line-height: 1.15;
-    color: #ffffff;
+    color: var(--layan-text);
   }
 
   &__desc {
     font-size: 1rem;
     line-height: 1.9;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--layan-text-muted);
     margin-bottom: 10px;
   }
 
@@ -1827,7 +1852,7 @@ html.dark .theme-layan {
   &__unit {
     min-width: 74px;
     padding: 14px 12px;
-    background: rgba(0, 0, 0, 0.4);
+    background: var(--layan-bg-deep);
     border: 1px solid var(--layan-border);
     text-align: center;
     display: flex;
@@ -1859,7 +1884,7 @@ html.dark .theme-layan {
   margin: 12px 0;
   background-color: var(--layan-surface);
   border: 1px solid var(--layan-border-accent);
-  color: var(--layan-accent-light);
+  color: var(--layan-accent);
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1868,8 +1893,8 @@ html.dark .theme-layan {
 
   &:hover {
     border-color: var(--layan-accent);
-    background-color: rgba(212, 175, 55, 0.14);
-    color: #ffffff;
+    background-color: rgba(var(--layan-accent-rgb), 0.14);
+    color: var(--layan-text);
   }
 }
 
@@ -1883,22 +1908,22 @@ html.dark .theme-layan {
   gap: 10px;
   padding: 10px 20px 10px 14px;
   border-radius: 50px;
-  background: rgba(18, 17, 16, 0.95);
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  color: #ffffff;
+  background: rgba(var(--layan-surface-rgb), 0.95);
+  border: 1px solid rgba(var(--layan-accent-rgb), 0.45);
+  color: var(--layan-text);
   font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   transition: all 0.3s var(--layan-ease);
 
   &:hover {
     transform: translateY(-4px);
     border-color: var(--layan-accent);
-    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.25);
-    color: var(--layan-accent-light);
+    box-shadow: 0 15px 35px rgba(var(--layan-accent-rgb), 0.28);
+    color: var(--layan-accent);
   }
 
   &__icon {
@@ -2130,13 +2155,19 @@ html.dark .theme-layan.layan-preset-ivory-gold,
   }
 
   .layan-site-header--transparent .layan-header-bar:not(.is-scrolled) {
-    background: linear-gradient(180deg, rgba(27, 24, 20, 0.55) 0%, rgba(27, 24, 20, 0) 100%);
+    background: linear-gradient(180deg, rgba(27, 24, 20, 0.58) 0%, rgba(27, 24, 20, 0) 100%);
     color: #ffffff;
 
     .layan-brand-typo__title,
     .layan-header__icon-btn,
+    .layan-header__cart,
+    salla-cart-summary.layan-header__cart,
+    salla-cart-summary.layan-header__cart svg,
+    salla-user-menu button,
+    salla-user-menu svg,
+    .layan-header__nav .s-menu-root-level > a,
     .site-header__mainmenu .s-menu-root-level > a {
-      color: #ffffff;
+      color: #ffffff !important;
     }
   }
 
@@ -2144,15 +2175,39 @@ html.dark .theme-layan.layan-preset-ivory-gold,
   .layan-header-bar.is-scrolled {
     .layan-brand-typo__title,
     .layan-header__icon-btn,
+    .layan-header__cart,
+    salla-cart-summary.layan-header__cart,
+    salla-cart-summary.layan-header__cart svg,
+    salla-user-menu button,
+    salla-user-menu svg,
+    .layan-header__nav .s-menu-root-level > a,
     .site-header__mainmenu .s-menu-root-level > a {
-      color: var(--layan-text);
+      color: var(--layan-text) !important;
     }
   }
 
   .layan-announcement-bar {
     background-color: #1b1814;
-    color: var(--layan-accent-light);
-    border-bottom-color: rgba(176, 138, 40, 0.3);
+    color: #f3e5ab;
+    border-bottom-color: rgba(176, 138, 40, 0.35);
+  }
+
+  .layan-statement-card {
+    background: var(--layan-surface);
+    box-shadow: 0 4px 18px rgba(27, 24, 20, 0.05);
+  }
+
+  .layan-card-quickview-btn,
+  .layan-card-heart {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--layan-text);
+    border-color: var(--layan-border);
+
+    &:hover {
+      background: var(--layan-accent);
+      color: var(--layan-on-accent);
+      border-color: var(--layan-accent);
+    }
   }
 
   .s-block__title h2,

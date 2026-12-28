@@ -200,6 +200,19 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
     layanSettings?.header_transparent_hero !== false ? ' layan-header-transparent' : '';
 
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const bg = (resolvedLayan.cssVars as Record<string, string>)['--layan-bg'];
+    if (bg) {
+      document.documentElement.style.backgroundColor = bg;
+      document.body.style.backgroundColor = bg;
+    }
+    return () => {
+      document.documentElement.style.backgroundColor = '';
+      document.body.style.backgroundColor = '';
+    };
+  }, [resolvedLayan.cssVars]);
+
+  useEffect(() => {
     if (!resolvedLayan.extraGoogleFontsUrl || typeof document === 'undefined') return;
     const id = 'layan-dynamic-fonts';
     let link = document.getElementById(id) as HTMLLinkElement | null;

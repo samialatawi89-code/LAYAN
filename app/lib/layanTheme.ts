@@ -209,6 +209,11 @@ export function hexToRgbString(hex: string): string | undefined {
   return `${r}, ${g}, ${b}`;
 }
 
+export function hexToSpaceRgb(hex: string, fallback: string): string {
+  const rgb = hexToRgbString(hex);
+  return rgb ? rgb.replace(/,\s*/g, ' ') : fallback;
+}
+
 export function contrastOnHex(hex: string): '#0c0b0a' | '#ffffff' {
   const rgb = hexToRgbString(hex);
   if (!rgb) return '#0c0b0a';
@@ -313,20 +318,41 @@ export function resolveLayanTheme(settings?: LayanThemeSettings): ResolvedLayanT
 
   const logoHeight = Number(settings?.header_logo_height) || 44;
 
+  const bg = customBg ?? tokens.bg;
+  const bgDeep = customBg ?? tokens.bgDeep;
+  const surface = customSurface ?? tokens.surface;
+  const surfaceElevated = customSurface ?? tokens.surfaceElevated;
+  const text = customText ?? tokens.text;
+  const textMuted = customTextMuted ?? tokens.textMuted;
+  const border = customBorder ?? tokens.border;
+
+  const bgRgb = hexToRgbString(bg) ?? '12, 11, 10';
+  const bgDeepRgb = hexToRgbString(bgDeep) ?? bgRgb;
+  const surfaceRgb = hexToRgbString(surface) ?? '20, 19, 18';
+  const surfaceElevatedRgb = hexToRgbString(surfaceElevated) ?? surfaceRgb;
+  const textRgb = hexToRgbString(text) ?? '255, 255, 255';
+  const textMutedRgb = hexToRgbString(textMuted) ?? '156, 149, 141';
+
   const vars: Record<string, string> = {
-    '--layan-bg': customBg ?? tokens.bg,
-    '--layan-bg-deep': customBg ?? tokens.bgDeep,
-    '--layan-surface': customSurface ?? tokens.surface,
-    '--layan-surface-elevated': customSurface ?? tokens.surfaceElevated,
+    '--layan-bg': bg,
+    '--layan-bg-rgb': bgRgb,
+    '--layan-bg-deep': bgDeep,
+    '--layan-bg-deep-rgb': bgDeepRgb,
+    '--layan-surface': surface,
+    '--layan-surface-rgb': surfaceRgb,
+    '--layan-surface-elevated': surfaceElevated,
+    '--layan-surface-elevated-rgb': surfaceElevatedRgb,
     '--layan-accent': accent,
     '--layan-accent-dark': customAccent ?? tokens.accentDark,
     '--layan-accent-light': accentLight,
     '--layan-accent-secondary': accentLight,
     '--layan-accent-rgb': accentRgb,
     '--layan-on-accent': onAccent,
-    '--layan-text': customText ?? tokens.text,
-    '--layan-text-muted': customTextMuted ?? tokens.textMuted,
-    '--layan-border': customBorder ?? tokens.border,
+    '--layan-text': text,
+    '--layan-text-rgb': textRgb,
+    '--layan-text-muted': textMuted,
+    '--layan-text-muted-rgb': textMutedRgb,
+    '--layan-border': border,
     '--layan-border-accent': `rgba(${accentRgb}, 0.38)`,
     '--layan-font-serif': headingFont.css,
     '--layan-font-sans': `${arabicFont.css}, ${latinFont.css}`,
@@ -339,6 +365,23 @@ export function resolveLayanTheme(settings?: LayanThemeSettings): ResolvedLayanT
     '--layan-btn-bg': customBtnBg ?? accent,
     '--layan-btn-text': customBtnText ?? (customBtnBg ? contrastOnHex(customBtnBg) : onAccent),
     '--layan-logo-height': `${logoHeight}px`,
+    /* Bridge Salla Twilight / Tailwind surface & gray tokens so standard blocks
+       (Benefits, Testimonials, Categories, Blog, Brands, Inner Pages) inherit
+       the active Layan preset with zero white/grey seam gaps. */
+    '--theme-page': hexToSpaceRgb(bg, '12 11 10'),
+    '--theme-surface': hexToSpaceRgb(surface, '20 19 18'),
+    '--theme-surface-alt': hexToSpaceRgb(surfaceElevated, '28 26 24'),
+    '--gray-50': hexToSpaceRgb(surface, '20 19 18'),
+    '--gray-100': hexToSpaceRgb(surfaceElevated, '28 26 24'),
+    '--gray-700': hexToSpaceRgb(text, '255 255 255'),
+    '--gray-800': hexToSpaceRgb(text, '255 255 255'),
+    '--gray-900': hexToSpaceRgb(text, '255 255 255'),
+    '--gray-500': hexToSpaceRgb(textMuted, '156 149 141'),
+    '--gray-600': hexToSpaceRgb(textMuted, '156 149 141'),
+    '--color-primary': accent,
+    '--color-primary-d': customAccent ?? tokens.accentDark,
+    '--color-primary-l': accentLight,
+    '--color-primary-reverse': onAccent,
   };
 
   const classNames = [

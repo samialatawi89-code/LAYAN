@@ -73,4 +73,24 @@ describe('layanTheme design system', () => {
     expect(resolved.extraGoogleFontsUrl).toContain('Tajawal');
     expect(resolved.extraGoogleFontsUrl).toContain('Montserrat');
   });
+
+  it('bridges Salla surface & page RGB tokens cleanly for every preset so no white seams appear', () => {
+    const presets = ['dark-gold', 'emerald-gold', 'rose-gold', 'ivory-gold'] as const;
+    const seenPages = new Set<string>();
+
+    for (const preset of presets) {
+      const resolved = resolveLayanTheme({ layan_color_preset: preset });
+      const vars = resolved.cssVars as Record<string, string>;
+      expect(vars['--theme-page']).toMatch(/^\d+ \d+ \d+$/);
+      expect(vars['--theme-surface']).toMatch(/^\d+ \d+ \d+$/);
+      expect(vars['--layan-bg-rgb']).toMatch(/^\d+, \d+, \d+$/);
+      expect(vars['--layan-surface-rgb']).toMatch(/^\d+, \d+, \d+$/);
+      expect(vars['--layan-text-rgb']).toMatch(/^\d+, \d+, \d+$/);
+      expect(vars['--color-primary']).toBe(LAYAN_PRESETS[preset].accent);
+      seenPages.add(vars['--theme-page']);
+    }
+
+    // All four presets have distinct page backgrounds
+    expect(seenPages.size).toBe(4);
+  });
 });
